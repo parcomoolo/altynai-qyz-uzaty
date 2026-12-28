@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#FBE1D5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,500&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
 
 <script>
 /* ===== EDIT THE INVITATION DETAILS HERE ===== */
@@ -36,73 +36,119 @@ const EVENT = {
 
 <style>
 :root{
-  --peach:#FBE1D5; --blush:#F5C9BC; --veil:#FFF8F4; --coral:#D98573;
-  --wine:#74333A; --text:#6B4545;
-  --display:"Cormorant",Georgia,serif; --body:"Golos Text",system-ui,sans-serif;
+  --peach:#FFDCCB; --blush:#FAC3C2; --veil:#FFF6F2; --coral:#EE8577; --leaf:#8DAB82;
+  --wine:#7A2740; --text:#6A3546;
+  --display:"Yeseva One",Georgia,serif; --body:"Golos Text",system-ui,sans-serif;
+  --spring:cubic-bezier(.3,1.5,.5,1);
 }
 *,*::before{box-sizing:border-box;margin:0}
-body{background:var(--peach);color:var(--text);font:400 17px/1.6 var(--body);text-align:center;-webkit-text-size-adjust:100%}
-h1,h2,.date,.host-names,.venue{font-family:var(--display);font-weight:500;color:var(--wine);text-wrap:balance}
+body{background:var(--peach);color:var(--text);font:400 17px/1.6 var(--body);text-align:center;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2,.date,.host-names,.venue,.left{font-family:var(--display);font-weight:400;color:var(--wine);text-wrap:balance}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.locked{overflow:hidden}
 
-.lang{position:absolute;z-index:2;top:14px;right:14px;display:flex}
+.lang{position:absolute;z-index:30;top:12px;right:12px;display:flex;background:#FFF6F2;border-radius:24px;padding:0 6px}
 .lang button{min-width:44px;min-height:44px;border:0;background:none;cursor:pointer;color:var(--wine);font-size:15px}
 .lang button[aria-pressed=true]{font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 
-.hero{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:linear-gradient(#F7CDBF,#FBE1D5 75%)}
-.hero svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.hero-text{position:absolute;inset:auto 20px 5vh}
-.hero-text p{font-size:18px;color:var(--wine)}
-.hero h1{font-style:italic;font-size:clamp(68px,20vw,104px);line-height:1.05;padding-bottom:.08em}
-.hero .date{font-size:27px;line-height:1.3}
-.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
-.sway.b{animation-delay:-2.5s}
-@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+/* шымылдық: the curtain */
+.curtain{position:fixed;inset:0;z-index:20;overflow:hidden}
+.half{position:absolute;top:0;bottom:0;width:50.2%;transition:transform 1.7s cubic-bezier(.7,0,.2,1);
+  background:repeating-linear-gradient(90deg,#F09C94 0,#F9BDB2 16px,#FDD3C6 27px,#F6AFA5 42px,#F09C94 54px)}
+.half.l{left:0;transform-origin:0 0}.half.r{right:0;transform-origin:100% 0}
+.half svg{position:absolute;top:0;width:64px;height:100%;color:#FFF6F2;background:var(--wine)}
+.half.l svg{right:0}.half.r svg{left:0}
+.opened .half{transform:scaleX(0)}
+.seal{position:absolute;left:50%;top:50%;width:244px;height:244px;margin:-122px;border:0;border-radius:50%;background:#FFF6F2;color:var(--wine);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 0 8px var(--wine),0 0 0 12px #FFF6F2;transition:transform .5s,opacity .4s}
+.seal:hover{transform:scale(1.04)}
+.seal svg{width:92px;height:62px;color:var(--coral)}
+.seal b{font:400 29px/1.15 var(--display)}
+.seal span{font-weight:500;text-decoration:underline;text-underline-offset:5px}
+.opened .seal{opacity:0;transform:scale(.6)}
 
-.band{display:block;width:100%;height:44px;color:var(--coral);background:var(--veil)}
-section{padding:72px 24px}
-.in{max-width:500px;margin:auto}
-h2{font-size:38px;line-height:1.15;margin-bottom:20px}
+.hero{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:linear-gradient(#F9B9B6,#FFDCCB 70%)}
+.hero>svg{position:absolute;overflow:visible}
+.sau{inset:0;width:100%;height:100%}
+.branch{top:44px;left:0;width:clamp(168px,40vw,560px);height:auto}
+.branch.r{left:auto;right:0;transform:scaleX(-1)}
+.hero-text{position:absolute;inset:auto 20px 5vh;pointer-events:none}
+.hero-text p{font-size:19px;color:var(--wine)}
+.hero h1{font-size:clamp(62px,18vw,104px);line-height:1.12}
+.hero .date{font-size:25px;line-height:1.3}
+
+/* blossoms: petals start folded as a bud and fan out */
+.fl{cursor:pointer}
+.pt{transform:rotate(calc(var(--n)*8deg)) scale(.5,.62);transition:transform .9s var(--spring);transition-delay:calc(var(--d)*60ms)}
+.open>.pt,.opt input:checked+span .pt{transform:rotate(calc(var(--n)*72deg))}
+.mini .pt{transform:translateY(22px) rotate(calc(var(--n)*9deg)) scale(.85,.95)}
+.st{transform:scale(0);transition:transform .5s .35s var(--spring)}
+.open>.st,.opt input:checked+span .st{transform:scale(1)}
+.leaf{fill:var(--leaf)}
+
+.draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease-in-out}
+.draw.seen path{stroke-dashoffset:0}
+.orn{display:block;width:min(100%,430px);height:auto;margin:0 auto 38px;color:var(--coral)}
+
+.band{display:block;position:relative;height:56px;overflow:hidden;background:var(--wine)}
+.band svg{position:absolute;left:-184px;width:calc(100% + 368px);height:56px;will-change:transform}
+section{position:relative;padding:76px 24px}
+.in{position:relative;max-width:540px;margin:auto}
+h2{font-size:34px;line-height:1.2;margin-bottom:20px}
 .invite{background:var(--veil)}
-.invite .lead{font-size:19px}
+.invite .lead{font-size:20px}
 .hosts{margin-top:36px}
-.host-names{font-size:32px;line-height:1.3}
+.host-names{font-size:31px;line-height:1.3}
 
-.cal{display:grid;grid-template-columns:repeat(7,1fr);max-width:350px;margin:24px auto;font-variant-numeric:tabular-nums}
-.cal span{aspect-ratio:1;display:grid;place-items:center;font-size:16px}
-.cal .wd{font-size:14px;color:#8A5C58}
-.cal .on{background:var(--wine);color:#fff;border-radius:50%;font-weight:500}
-.date{font-size:28px;line-height:1.3}
-.where{background:var(--blush)}
-.where,.where p{color:#5F3438}
-.venue{font-size:32px;line-height:1.25}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 30px;border:0;border-radius:26px;background:var(--wine);color:#fff;font-weight:500;text-decoration:none;cursor:pointer}
-.btn:hover{background:#5E272E}
+.when{background:var(--peach)}
+.date{font-size:26px;line-height:1.35}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);max-width:392px;margin:28px auto;font-variant-numeric:tabular-nums}
+.cal span{position:relative;aspect-ratio:1;display:grid;place-items:center;font-size:17px}
+.cal .wd{font-size:14px;color:#8A4A58}
+.cal .on{color:var(--wine);font-weight:500;font-size:20px;z-index:1}
+.cal .on svg{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px;overflow:visible}
+.day .pt{fill:#F9A9B4;stroke:#E98596}
+.cal .on b{position:relative;font-weight:500;pointer-events:none}
+.left{font-size:24px;line-height:1.3}
+
+.where{background:var(--blush);padding-bottom:0}
+.where,.where p{color:#642338}
+.venue{font-size:46px;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 32px;border:0;border-radius:27px;background:var(--wine);color:#fff;font-weight:500;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:#611B31}.btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.6;cursor:wait}
 .where .btn{margin-top:24px}
+.hint{margin-top:44px}
+.field{display:block;width:calc(100% + 48px);margin:0 -24px;height:250px;overflow:visible;cursor:pointer;touch-action:pan-y}
+.lean{transform:rotate(var(--l,0deg));transition:transform .8s ease-out}
+.tp{transform:rotate(calc(var(--a)*.22)) scale(.82,1);transition:transform .8s var(--spring)}
+.open .tp{transform:rotate(var(--a)) scale(1.04,.97)}
 
 .rsvp{background:var(--veil)}
 form{text-align:left}
 label.name{display:block;margin-bottom:8px;font-weight:500}
-input[type=text]{width:100%;height:54px;padding:0 16px;border:1.5px solid #C98D80;border-radius:12px;background:#fff}
+input[type=text]{width:100%;height:56px;padding:0 16px;border:1.5px solid #C77F86;border-radius:14px;background:#fff}
 fieldset{border:0;padding:0;margin:20px 0 24px;display:grid;gap:10px}
 .opt{position:relative;display:block;cursor:pointer}
 .opt input{position:absolute;opacity:0}
-.opt span{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 16px;border:1.5px solid #E5B9AC;border-radius:12px;background:#fff}
-.opt span::before{content:"";flex:none;width:20px;height:20px;border:1.5px solid #B9796E;border-radius:50%}
-.opt input:checked+span{border-color:var(--wine);background:#FDEBE3;color:var(--wine)}
-.opt input:checked+span::before{border:6px solid var(--wine)}
+.opt>span{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;border:1.5px solid #EDB9B6;border-radius:14px;background:#fff;transition:background .3s,border-color .3s}
+.opt svg{flex:none;width:40px;height:40px;overflow:visible}
+.opt input:checked+span{border-color:var(--wine);background:#FFE6DE;color:var(--wine)}
 .opt input:focus-visible+span{outline:2px solid var(--wine);outline-offset:3px}
 form .btn{width:100%}
 .err{color:#A3212D;margin-top:10px}
 .err:empty{display:none}
-.thanks p{font-size:19px}
+.thanks{outline:0}
+.thanks svg{width:220px;height:170px;overflow:visible}
+.thanks p{font-size:20px}
 .link{border:0;background:none;min-height:44px;margin-top:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--wine)}
 .demo{margin-top:16px;font-size:15px!important}
+.bit{position:fixed;left:0;top:0;z-index:25;pointer-events:none}
 [hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media (prefers-reduced-motion:reduce){.sway{animation:none}}
+@media (min-width:800px){h2{font-size:44px}.date{font-size:32px}.hero .date{font-size:29px}section{padding-block:100px}.where{padding-bottom:0}}
+@media (prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
 </style>
 </head>
 <body>
@@ -114,9 +160,13 @@ form .btn{width:100%}
       <path d="M0 24C0 4 8-12 23-12C39-12 42 9 28 11C19 12 16 3 23 0"/>
       <path d="M0 24C0 4-8-12-23-12C-39-12-42 9-28 11C-19 12-16 3-23 0"/>
     </g>
-    <pattern id="hornband" color="#D98573" width="92" height="44" patternUnits="userSpaceOnUse">
-      <use href="#horn" transform="translate(23 20) scale(.5)"/>
-      <use href="#horn" transform="translate(69 24) scale(.5 -.5)"/>
+    <radialGradient id="pet" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="46"><stop offset="0" stop-color="#F0788C"/><stop offset=".3" stop-color="#FFE3E0"/><stop offset=".7" stop-color="#FFF9F7"/><stop offset="1" stop-color="#F9AEB6"/></radialGradient>
+    <pattern id="vband" color="#FFF6F2" width="64" height="92" patternUnits="userSpaceOnUse">
+      <use href="#horn" transform="translate(32 28) scale(.62)"/><use href="#horn" transform="translate(32 62) scale(.62 -.62)"/>
+    </pattern>
+    <pattern id="hornband" color="#FAC3C2" width="92" height="56" patternUnits="userSpaceOnUse">
+      <use href="#horn" transform="translate(23 25) scale(.62)"/>
+      <use href="#horn" transform="translate(69 31) scale(.62 -.62)"/>
     </pattern>
   </defs>
 </svg>
@@ -126,21 +176,33 @@ form .btn{width:100%}
   <button type="button" data-lang="ru">Рус</button>
 </nav>
 
-<main>
+<div class="curtain" id="curtain" hidden>
+  <div class="half l"><svg aria-hidden="true"><rect width="64" height="100%" fill="url(#vband)"/></svg></div>
+  <div class="half r"><svg aria-hidden="true"><rect width="64" height="100%" fill="url(#vband)"/></svg></div>
+  <button class="seal" id="seal" type="button">
+    <svg viewBox="-46 -18 92 62" aria-hidden="true"><use href="#horn"/><path d="M0 28L7 35L0 42L-7 35Z" fill="#7A2740"/></svg>
+    <b data-t="title"></b><span data-t="open"></span>
+  </button>
+</div>
+<script>document.getElementById("curtain").hidden=false;document.documentElement.classList.add("locked")</script>
+
+<main id="main">
 <header class="hero">
   <!-- сәукеле with its veil -->
-  <svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+  <svg class="sau" id="sau" viewBox="0 0 400 700" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
     <defs>
       <linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#FFF8F4" stop-opacity=".72"/></linearGradient>
-      <linearGradient id="c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D98573"/><stop offset=".45" stop-color="#EDA693"/><stop offset="1" stop-color="#CF7767"/></linearGradient>
+      <linearGradient id="c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E77A74"/><stop offset=".4" stop-color="#F9A99C"/><stop offset="1" stop-color="#D9656A"/></linearGradient>
       <clipPath id="cone"><path d="M176 112Q200 98 224 112L262 296Q200 318 138 296Z"/></clipPath>
       <g id="drop">
-        <path d="M0 0V104" stroke="#B9655A" stroke-width="1.5"/>
-        <g fill="#FFF8F4" stroke="#B9655A" stroke-width="1.5"><circle cy="18" r="4.5"/><circle cy="34" r="4.5"/><circle cy="70" r="4.5"/><circle cy="86" r="4.5"/></g>
-        <path d="M0 42L9 52L0 62L-9 52Z" fill="#74333A"/>
-        <path d="M0 100L8 122Q0 129-8 122Z" fill="#D98573"/>
+        <path d="M0 0V104" stroke="#B4505F" stroke-width="1.5"/>
+        <g fill="#FFF8F4" stroke="#B4505F" stroke-width="1.5"><circle cy="18" r="4.5"/><circle cy="34" r="4.5"/><circle cy="70" r="4.5"/><circle cy="86" r="4.5"/></g>
+        <path d="M0 42L9 52L0 62L-9 52Z" fill="#7A2740"/>
+        <path d="M0 100L8 122Q0 129-8 122Z" fill="#E77A74"/>
       </g>
     </defs>
+    <circle cx="200" cy="215" r="182" fill="#FFE8DC"/>
+    <g id="sun" color="#F7B3AC"></g>
     <path d="M200 100C130 108 112 250 74 390C36 530-30 680-120 1100H520C430 680 364 530 326 390C288 250 270 108 200 100Z" fill="url(#v)"/>
     <g fill="none" stroke="#EDB9AA" stroke-width="1.3" opacity=".8">
       <path d="M170 116C132 180 124 300 96 410C66 530 20 700-30 1100"/>
@@ -161,16 +223,15 @@ form .btn{width:100%}
         <use href="#horn" transform="translate(200 194) scale(.8)"/>
         <use href="#horn" transform="translate(200 270) scale(.95)"/>
       </g>
-      <g fill="#74333A"><circle cx="200" cy="128" r="6"/><circle cx="164" cy="262" r="4"/><circle cx="236" cy="262" r="4"/><circle cx="200" cy="184" r="4"/></g>
+      <g fill="#7A2740"><circle cx="200" cy="128" r="6"/><circle cx="164" cy="262" r="4"/><circle cx="236" cy="262" r="4"/><circle cx="200" cy="184" r="4"/></g>
     </g>
     <!-- pendants and brim -->
-    <g class="sway"><use href="#drop" x="138" y="312"/></g>
-    <g class="sway b"><use href="#drop" x="262" y="312"/></g>
-    <g class="sway b"><use href="#drop" transform="translate(156 318) scale(.78)"/></g>
-    <g class="sway"><use href="#drop" transform="translate(244 318) scale(.78)"/></g>
-    <path d="M126 290Q200 318 274 290Q284 300 276 318Q200 346 124 318Q116 300 126 290Z" fill="#74333A"/>
+    <g id="drops"></g>
+    <path d="M126 290Q200 318 274 290Q284 300 276 318Q200 346 124 318Q116 300 126 290Z" fill="#7A2740"/>
     <g fill="#FFF8F4"><circle cx="146" cy="311" r="4"/><circle cx="173" cy="318" r="4"/><circle cx="200" cy="320" r="5.5"/><circle cx="227" cy="318" r="4"/><circle cx="254" cy="311" r="4"/></g>
   </svg>
+  <svg class="branch" viewBox="0 0 400 420" aria-hidden="true"></svg>
+  <svg class="branch r" viewBox="0 0 400 420" aria-hidden="true"></svg>
   <div class="hero-text">
     <p data-t="title"></p>
     <h1 data-e="bride"></h1>
@@ -178,20 +239,28 @@ form .btn{width:100%}
   </div>
 </header>
 
-<svg class="band" aria-hidden="true"><rect width="100%" height="44" fill="url(#hornband)"/></svg>
+<div class="band" aria-hidden="true"><svg><rect width="100%" height="56" fill="url(#hornband)"/></svg></div>
 
 <section class="invite"><div class="in">
+  <svg class="orn draw" viewBox="0 0 430 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+    <path pathLength="1" d="M215 112C215 60 238 18 274 18C312 18 318 66 286 70C264 72 256 50 272 42"/>
+    <path pathLength="1" d="M215 112C215 60 192 18 156 18C118 18 112 66 144 70C166 72 174 50 158 42"/>
+    <path pathLength="1" d="M215 112C250 92 300 112 340 92C376 74 372 34 344 38C326 42 328 62 344 62"/>
+    <path pathLength="1" d="M215 112C180 92 130 112 90 92C54 74 58 34 86 38C104 42 102 62 86 62"/>
+    <path pathLength="1" d="M340 92C370 104 396 98 418 80"/><path pathLength="1" d="M90 92C60 104 34 98 12 80"/>
+    <path pathLength="1" d="M215 66L227 48L215 30L203 48Z" stroke="#7A2740"/>
+  </svg>
   <h2 data-t="greeting"></h2>
   <p class="lead" id="inviteText"></p>
   <div class="hosts"><p data-t="hosts"></p><p class="host-names" data-e="hosts"></p></div>
 </div></section>
 
-<section><div class="in">
+<section class="when"><div class="in">
   <h2 data-t="when"></h2>
   <p class="date" id="fullDate"></p>
   <p id="timeLater" data-t="timeLater"></p>
   <div class="cal" id="cal" aria-hidden="true"></div>
-  <p id="left"></p>
+  <p class="left" id="left"></p>
 </div></section>
 
 <section class="where"><div class="in">
@@ -199,7 +268,9 @@ form .btn{width:100%}
   <p class="venue" data-e="venue"></p>
   <p data-e="address"></p>
   <a class="btn" id="map" target="_blank" rel="noopener" data-t="map"></a>
-</div></section>
+  <p class="hint" data-t="hint"></p>
+</div>
+<svg class="field" id="field" aria-hidden="true"></svg></section>
 
 <section class="rsvp"><div class="in">
   <h2 data-t="rsvp"></h2>
@@ -208,21 +279,22 @@ form .btn{width:100%}
     <input type="text" id="name" maxlength="100" autocomplete="name" aria-describedby="err">
     <fieldset>
       <legend class="vh" data-t="rsvp"></legend>
-      <label class="opt"><input type="radio" name="answer" value="yes" checked><span data-t="yes"></span></label>
-      <label class="opt"><input type="radio" name="answer" value="couple"><span data-t="couple"></span></label>
-      <label class="opt"><input type="radio" name="answer" value="no"><span data-t="no"></span></label>
+      <label class="opt"><input type="radio" name="answer" value="yes" checked><span><svg class="mini" viewBox="0 0 100 100" aria-hidden="true"></svg><i data-t="yes" style="font-style:normal"></i></span></label>
+      <label class="opt"><input type="radio" name="answer" value="couple"><span><svg class="mini" viewBox="0 0 100 100" aria-hidden="true"></svg><i data-t="couple" style="font-style:normal"></i></span></label>
+      <label class="opt"><input type="radio" name="answer" value="no"><span><svg class="mini" viewBox="0 0 100 100" aria-hidden="true"></svg><i data-t="no" style="font-style:normal"></i></span></label>
     </fieldset>
     <button class="btn" id="send" data-t="send"></button>
     <p class="err" id="err" role="alert"></p>
   </form>
   <div class="thanks" id="thanks" tabindex="-1" hidden>
+    <svg id="bouquet" viewBox="0 0 220 170" aria-hidden="true"></svg>
     <p id="thanksText"></p>
     <p class="demo" id="demo" data-t="demo" hidden></p>
     <button type="button" class="link" id="change" data-t="change"></button>
   </div>
 </div></section>
 
-<svg class="band" aria-hidden="true"><rect width="100%" height="44" fill="url(#hornband)"/></svg>
+<div class="band" aria-hidden="true"><svg><rect width="100%" height="56" fill="url(#hornband)"/></svg></div>
 </main>
 
 <script>
@@ -239,8 +311,8 @@ const T = {
     months:["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"],
     days:["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"],
     wd:["Дс","Сс","Ср","Бс","Жм","Сб","Жс"],
-    short:(d,m,y)=>`${d} ${m} ${y}`, full:(d,m,y,w,t)=>`${y} жылғы ${d} ${m}, ${w}${t && `, сағат ${t}`}`,
-    left:n=>`Тойға ${n} күн қалды`, today:"Той бүгін!", timeLater:"Басталу уақыты кейінірек хабарланады"
+    short:(d,m,y)=>`${d}\u00a0${m} ${y}`, full:(d,m,y,w,t)=>`${y} жылғы ${d}\u00a0${m}, ${w}${t && `, сағат ${t}`}`,
+    left:n=>`Тойға ${n} күн қалды`, today:"Той бүгін!", open:"Шымылдықты ашу", hint:"Гүлдерді түртіп көріңіз", timeLater:"Басталу уақыты кейінірек хабарланады"
   },
   ru: {
     title:"Қыз ұзату", greeting:"Дорогие родные, сваты и друзья!",
@@ -254,8 +326,8 @@ const T = {
     months:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
     days:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],
     wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
-    short:(d,m,y)=>`${d} ${m} ${y}`, full:(d,m,y,w,t)=>`${d} ${m} ${y}, ${w}${t && `, ${t}`}`,
-    left:n=>`Осталось дней: ${n}`, today:"Той сегодня!", timeLater:"Время начала сообщим позже"
+    short:(d,m,y)=>`${d}\u00a0${m} ${y}`, full:(d,m,y,w,t)=>`${d}\u00a0${m} ${y}, ${w}${t && `, ${t}`}`,
+    left:n=>`Осталось дней: ${n}`, today:"Той сегодня!", open:"Открыть занавес", hint:"Коснитесь цветов", timeLater:"Время начала сообщим позже"
   }
 };
 const $ = id => document.getElementById(id);
@@ -288,6 +360,7 @@ function render(){
   for (let i=0;i<(first.getUTCDay()+6)%7;i++) cells.push(["",""]);
   for (let i=1;i<=new Date(Date.UTC(Y,M,0)).getUTCDate();i++) cells.push([i===D?"on":"",i]);
   $("cal").replaceChildren(...cells.map(([c,x]) => { const s=document.createElement("span"); s.className=c; s.textContent=x; return s }));
+  dayFlower();
   $("err").textContent = errKey ? t[errKey] : "";
   $("form").hidden = !!reply; $("thanks").hidden = !reply;
   if (reply) {
@@ -316,14 +389,164 @@ $("form").onsubmit = async ev => {
     reply = data;
   } catch { errKey = "fail" }
   $("send").disabled = false; render();
-  if (reply) $("thanks").focus();
+  if (reply) { $("thanks").focus({preventScroll:true}); $("thanks").scrollIntoView({block:"center"}); celebrate(reply.answer !== "no") }
 };
 $("change").onclick = () => {
   $("name").value = reply.name;
   document.querySelector(`[name=answer][value=${reply.answer}]`).checked = true;
   reply = null; render(); $("name").focus();
 };
+/* ===== FLOWERS AND MOTION ===== */
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rnd = i => { const v = Math.sin(i*127.1+11.7)*43758.5453; return v-Math.floor(v) };
+const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
+
+// A blossom seen from the front. Folded petals make the bud.
+function blossom(x, y, k, turn=0, stamens=true, cls=""){
+  const p = [2,-2,1,-1,0].map((n,d) => `<path class="pt" style="--n:${n};--d:${d}" fill="url(#pet)" stroke="#F19AA6" stroke-width="1" d="M0 0C-17-8-24-32-9-43Q-3-46 0-40Q3-46 9-43C24-32 17-8 0 0Z"/>`).join("");
+  const s = stamens ? `<g class="st">${[...Array(9)].map((_,i)=>`<g transform="rotate(${i*40})"><path d="M0-4V-15" stroke="#E0607A" stroke-width="1.3"/><circle cy="-16" r="2.4" fill="#FFC65C"/></g>`).join("")}<circle r="4.5" fill="#E0607A"/></g>` : "";
+  return `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${k})"><g class="fl ${cls}"><circle r="46" fill="transparent"/>${p}${s}</g></g>`;
+}
+function tulip(x, y, h, k, c, i, cls=""){
+  const petal = "M0 0C-23-8-25-42 0-64C25-42 23-8 0 0Z";
+  const head = [[-22,c[2]],[22,c[2]],[-40,c[1]],[40,c[1]],[0,c[0]]].map(([a,f]) => `<path class="tp" style="--a:${a}deg" fill="${f}" d="${petal}"/>`).join("");
+  return `<g class="tu ${cls}" data-x="${x}" transform="translate(${x} ${y})"><g class="lean">
+    <path d="M0 8Q${i%2?7:-7} ${-h/2} 0 ${-h}" stroke="#7E9F74" stroke-width="5" fill="none"/>
+    <path class="leaf" d="M0 6C-26-14-34-${h*.42} -24-${h*.66} C-12-${h*.4} -2-26 0 6Z"/><path fill="#A3BE97" d="M0 6C24-10 32-${h*.32} 26-${h*.52} C12-${h*.34} 4-22 0 6Z"/>
+    <g transform="translate(0 ${-h}) scale(${k})">${head}</g></g></g>`;
+}
+const TULIPS = [["#F58D86","#EE756F","#D95B62"],["#FFD0BC","#FDB8A2","#F49A88"],["#FFF3EC","#FFE0D6","#F9C3B8"],["#EE7C93","#DE6480","#C34B6B"]];
+
+const spots = [[62,46,.8,-20],[190,50,.72,25],[252,86,.95,50],[132,104,1.1,10],[90,192,.78,-60],[172,182,1.15,30],[60,264,.95,200],[208,284,.9,80],[206,372,.75,170]];
+document.querySelectorAll(".branch").forEach(b => {
+  const leaf = (x,y,a) => `<path class="leaf" transform="translate(${x} ${y}) rotate(${a})" d="M0 0C10-16 30-18 44-4C30 8 12 10 0 0Z"/>`;
+  b.innerHTML = `<g fill="none" stroke="#9B5A55" stroke-linecap="round"><path stroke-width="9" d="M-12 18C70 38 130 90 170 170"/><path stroke-width="6" d="M168 166C196 224 214 300 206 372"/><path stroke-width="5" d="M58 44C130 36 190 48 252 86M138 118C92 160 70 200 60 262"/></g>`
+    + leaf(100,56,-60)+leaf(158,150,-25)+leaf(196,236,160)+leaf(110,142,170)+leaf(212,330,-10)+leaf(222,68,-70)+leaf(74,222,150)
+    + spots.map(p => blossom(...p)).join("");
+});
+document.querySelectorAll(".mini").forEach(m => m.innerHTML = blossom(50,52,1,0));
+
+$("sun").innerHTML = [...Array(20)].map((_,i) => `<use href="#horn" transform="rotate(${i*18} 200 215) translate(200 50) scale(.62)"/>`).join("");
+const drops = [[138,308,1],[262,308,1],[157,316,.76],[243,316,.76],[176,322,.4],[200,324,.46],[224,322,.4]].map(([x,y,k],i) => ({x,y,k,a:0,v:0,f:.8+rnd(i)*.5}));
+$("drops").innerHTML = drops.map(() => '<use href="#drop"/>').join("");
+const dropEls = [...$("drops").children];
+let swinging = false;
+function swing(force=0){
+  if (calm) force = 0;
+  drops.forEach(d => d.v += force*d.f);
+  if (!swinging) { swinging = true; requestAnimationFrame(step) }
+}
+function step(){
+  let energy = 0;
+  drops.forEach((d,i) => {
+    d.v = (d.v - d.a*.018/d.k**.5)*.975; d.a = Math.max(-38, Math.min(38, d.a+d.v));
+    energy += Math.abs(d.v)+Math.abs(d.a)*.1;
+    dropEls[i].setAttribute("transform", `translate(${d.x} ${d.y}) rotate(${d.a.toFixed(2)}) scale(${d.k})`);
+  });
+  if (energy > .05) requestAnimationFrame(step); else swinging = false;
+}
+swing();
+$("sau").parentElement.addEventListener("pointermove", e => { if (e.movementX) swing(Math.max(-1.2, Math.min(1.2, e.movementX*.03))) });
+
+// Loose petals, and шашу: sweets, coins and petals thrown for joy
+const BITS = {
+  petal: c => `<svg width="18" height="22" viewBox="-12 -24 24 26"><path fill="${c}" d="M0 0C-10-4-13-18-4-23Q0-21 4-23C13-18 10-4 0 0Z"/></svg>`,
+  coin: () => `<svg width="18" height="18" viewBox="-10 -10 20 20"><circle r="9" fill="#FFC65C"/><circle r="5.5" fill="none" stroke="#D98F2B" stroke-width="1.6"/></svg>`,
+  sweet: c => `<svg width="34" height="18" viewBox="-17 -9 34 18"><path fill="${c}" d="M-16-7L-6 0L-16 7ZM16-7L6 0L16 7Z"/><ellipse rx="9" ry="7" fill="${c}"/><path d="M-3-6Q1 0-3 6M3-6Q7 0 3 6" stroke="#fff" stroke-width="1.8" fill="none"/></svg>`
+};
+function toss(x, y, n, kinds, power){
+  if (calm) return;
+  const colors = ["#F9AEB6","#FFD0BC","#EE7C93","#F58D86"];
+  for (let i=0;i<n;i++) {
+    const el = document.createElement("div"); el.className = "bit"; el.setAttribute("aria-hidden","true");
+    el.innerHTML = BITS[kinds[i%kinds.length]](colors[Math.floor(Math.random()*4)]);
+    document.body.append(el);
+    const dx = (Math.random()-.5)*power*2, up = -Math.random()*power*1.1, fall = innerHeight-y+60, spin = (Math.random()-.5)*900;
+    const at = (px,py,a) => `translate(${x+px}px,${y+py}px) rotate(${a}deg)`;
+    el.animate([
+      {transform:at(0,0,0), opacity:1, easing:"cubic-bezier(.1,.7,.4,1)"},
+      {transform:at(dx*.8,up,spin*.4), opacity:1, offset:.28, easing:"cubic-bezier(.5,0,.8,.6)"},
+      {transform:at(dx*1.2,fall,spin), opacity:.9}
+    ], {duration:2200+Math.random()*1800}).onfinish = () => el.remove();
+  }
+}
+async function rebloom(f){
+  if (f.dataset.busy) return;
+  f.dataset.busy = 1;
+  if (f.classList.contains("open")) { f.classList.remove("open"); await wait(420) }
+  f.classList.add("open");
+  const b = f.getBoundingClientRect();
+  toss(b.left+b.width/2, b.top+b.height/2, 4, ["petal"], 46);
+  await wait(1100); delete f.dataset.busy;
+}
+for (const type of ["pointerover","pointerdown"]) document.addEventListener(type, e => {
+  const f = e.target.closest?.(".fl");
+  if (f && !f.closest(".mini") && !(type === "pointerover" && f.contains(e.relatedTarget))) rebloom(f);
+});
+
+function dayFlower(){
+  const on = document.querySelector(".cal .on"), n = on.textContent;
+  on.innerHTML = `<svg viewBox="0 0 100 100">${blossom(50,50,1,0,false,"day")}</svg><b></b>`;
+  on.lastChild.textContent = n;
+  seen.observe(on);
+}
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  seen.unobserve(e.target);
+  e.target.classList.add("seen");
+  e.target.querySelector(".fl")?.classList.add("open");
+  if (e.target.id === "field") wave();
+}), {threshold:.4});
+
+// The tulip field opens around the pointer or finger, and closes again behind it
+const field = $("field"); let tulips = [], fieldW = 0;
+function plant(){
+  const w = field.clientWidth;
+  if (!w || w === fieldW) return;
+  fieldW = w; field.setAttribute("viewBox", `0 0 ${w} 250`);
+  const n = Math.round(w/40);
+  field.innerHTML = [...Array(n)].map((_,i) => tulip(Math.round((i+.5)*w/n+(rnd(i)-.5)*14), 250, Math.round(80+rnd(i+50)*88), +(.72+rnd(i+90)*.3).toFixed(2), TULIPS[Math.floor(rnd(i+20)*4)], i, calm?"open":"")).join("");
+  tulips = [...field.children].map(el => ({el, x:+el.dataset.x, t:0}));
+}
+function bloomTulip(t, ms){ t.el.classList.add("open"); clearTimeout(t.t); if (!calm) t.t = setTimeout(() => { t.el.classList.remove("open"); t.el.style.setProperty("--l","0deg") }, ms) }
+async function wave(){ for (const t of tulips) { bloomTulip(t, 2600); await wait(1400/tulips.length) } }
+function touchField(e){
+  const x = e.clientX - field.getBoundingClientRect().left;
+  tulips.forEach(t => { const d = t.x-x; if (Math.abs(d) < 95) { bloomTulip(t, 2200); if (!calm) t.el.style.setProperty("--l", `${(d/95*9).toFixed(1)}deg`) } });
+}
+field.addEventListener("pointermove", touchField); field.addEventListener("pointerdown", touchField);
+plant(); addEventListener("resize", plant);
+
+$("bouquet").innerHTML = tulip(70,168,92,.8,TULIPS[0],1)+tulip(150,168,92,.8,TULIPS[3],2)+tulip(110,168,112,.9,TULIPS[1],3)+blossom(84,122,.62,10)+blossom(136,122,.62,-20)+blossom(110,140,.7,35);
+async function celebrate(coming){
+  const parts = $("bouquet").querySelectorAll(".tu,.fl");
+  parts.forEach(p => p.classList.remove("open")); await wait(150);
+  if (coming) for (const at of [.2,.5,.8]) toss(innerWidth*at, innerHeight*.45, 24, ["petal","sweet","petal","coin"], Math.min(innerWidth*.3,260));
+  for (const p of parts) { p.classList.add("open"); await wait(110) }
+}
+
+const bands = document.querySelectorAll(".band svg"); let lastY = scrollY;
+if (!calm) addEventListener("scroll", () => {
+  const y = scrollY;
+  if (y < innerHeight) { swing(Math.max(-1.5, Math.min(1.5, (y-lastY)*.03))); $("sun").setAttribute("transform", `rotate(${(y*.05).toFixed(2)} 200 215)`) }
+  bands.forEach((b,i) => b.style.transform = `translateX(${(i%2?-1:1)*(y*.12%92)}px)`);
+  lastY = y;
+}, {passive:true});
+
+// Opening: the curtain parts, the pendants swing, then the branches bloom
+async function reveal(){
+  $("curtain").classList.add("opened"); $("main").inert = false; document.documentElement.classList.remove("locked");
+  await wait(700); swing(2.4);
+  const [l, r] = [...document.querySelectorAll(".branch")].map(b => [...b.querySelectorAll(".fl")]);
+  (async () => { await wait(1100); $("curtain").hidden = true })();
+  for (let i=0;i<l.length;i++) { if (calm || i%4 !== 3) { l[i].classList.add("open"); r[i].classList.add("open") } await wait(130) }
+}
+$("main").inert = true;
+$("seal").onclick = reveal;
+document.querySelectorAll(".draw,#field").forEach(e => seen.observe(e));
+
 render();
+if (reply) { reveal(); $("curtain").hidden = true; $("bouquet").querySelectorAll(".tu,.fl").forEach(p => p.classList.add("open")) }
 </script>
 </body>
 </html>
