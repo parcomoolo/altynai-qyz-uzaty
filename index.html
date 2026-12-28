@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#FBE1D5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&display=swap" rel="stylesheet">
 
 <script>
 /* ===== EDIT THE INVITATION DETAILS HERE ===== */
@@ -20,7 +20,7 @@ const EVENT = {
   kk: {
     bride: "Алтынай",
     brideOf: "Алтынайдың",              // the name with the -ның/-дың/-тың ending
-    hosts: "Марат пен Гүлайша",
+    hosts: "Марат және Гүләйша",
     venue: "Sadea",
     address: "Алматы қаласы, Гагарин көшесі, 220а"
   },
@@ -38,48 +38,47 @@ const EVENT = {
 :root{
   --peach:#FFDCCB; --blush:#FAC3C2; --veil:#FFF6F2; --coral:#EE8577; --leaf:#8DAB82;
   --wine:#7A2740; --text:#6A3546;
-  --display:"Yeseva One",Georgia,serif; --body:"Golos Text",system-ui,sans-serif;
+  --font:"Cormorant","Cormorant Garamond",Georgia,serif;
   --spring:cubic-bezier(.3,1.5,.5,1);
 }
 *,*::before{box-sizing:border-box;margin:0}
-body{background:var(--peach);color:var(--text);font:400 17px/1.6 var(--body);text-align:center;-webkit-text-size-adjust:100%;overflow-x:clip}
-h1,h2,.date,.host-names,.venue,.left{font-family:var(--display);font-weight:400;color:var(--wine);text-wrap:balance}
+body{background:url(art/paper.webp) 0 0/900px,var(--peach);color:var(--text);font:600 21px/1.45 var(--font);font-variant-numeric:lining-nums;text-align:center;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2,.date,.host-names,.venue,.left{font-weight:700;color:var(--wine);text-wrap:balance}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .locked{overflow:hidden}
 
 .lang{position:absolute;z-index:30;top:12px;right:12px;display:flex;background:#FFF6F2;border-radius:24px;padding:0 6px}
-.lang button{min-width:44px;min-height:44px;border:0;background:none;cursor:pointer;color:var(--wine);font-size:15px}
-.lang button[aria-pressed=true]{font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.lang button{min-width:44px;min-height:44px;border:0;background:none;cursor:pointer;color:var(--wine);font-size:19px}
+.lang button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 
 /* шымылдық: the curtain */
 .curtain{position:fixed;inset:0;z-index:20;overflow:hidden}
 .half{position:absolute;top:0;bottom:0;width:50.2%;transition:transform 1.7s cubic-bezier(.7,0,.2,1);
-  background:repeating-linear-gradient(90deg,#F09C94 0,#F9BDB2 16px,#FDD3C6 27px,#F6AFA5 42px,#F09C94 54px)}
+  background:url(art/cloth.webp) 0 0/500px max(100%,625px)}
 .half.l{left:0;transform-origin:0 0}.half.r{right:0;transform-origin:100% 0}
-.half svg{position:absolute;top:0;width:64px;height:100%;color:#FFF6F2;background:var(--wine)}
-.half.l svg{right:0}.half.r svg{left:0}
+.half i{position:absolute;top:0;width:64px;height:100%;background:url(art/vband.webp) 0 0/64px 276px}
+.half.l i{right:0}.half.r i{left:0}
 .opened .half{transform:scaleX(0)}
-.seal{position:absolute;left:50%;top:50%;width:244px;height:244px;margin:-122px;border:0;border-radius:50%;background:#FFF6F2;color:var(--wine);cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 0 8px var(--wine),0 0 0 12px #FFF6F2;transition:transform .5s,opacity .4s}
+.seal{position:absolute;left:50%;top:50%;width:272px;height:272px;margin:-136px;border:0;padding:104px 0 0;border-radius:50%;background:url(art/seal.webp) 0 0/100%;color:var(--wine);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .5s,opacity .4s}
 .seal:hover{transform:scale(1.04)}
-.seal svg{width:92px;height:62px;color:var(--coral)}
-.seal b{font:400 29px/1.15 var(--display)}
-.seal span{font-weight:500;text-decoration:underline;text-underline-offset:5px}
+.seal b{font-size:37px;line-height:1.1;font-weight:700}
+.seal span{font-weight:700;text-decoration:underline;text-underline-offset:5px}
 .opened .seal{opacity:0;transform:scale(.6)}
 
-.hero{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:linear-gradient(#F9B9B6,#FFDCCB 70%)}
+.hero{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:url(art/paper.webp) 0 0/900px,linear-gradient(#F9B4B4,#FFDCCB 70%)}
 .hero>svg{position:absolute;overflow:visible}
 .sau{inset:0;width:100%;height:100%}
 .branch{top:44px;left:0;width:clamp(168px,40vw,560px);height:auto}
 .branch.r{left:auto;right:0;transform:scaleX(-1)}
 .hero-text{position:absolute;inset:auto 20px 5vh;pointer-events:none}
-.hero-text p{font-size:19px;color:var(--wine)}
-.hero h1{font-size:clamp(62px,18vw,104px);line-height:1.12}
-.hero .date{font-size:25px;line-height:1.3}
+.hero-text p{font-size:25px;color:var(--wine)}
+.hero h1{font-size:clamp(76px,23vw,136px);line-height:1}
+.hero .date{font-size:30px;line-height:1.3}
 
 /* blossoms: petals start folded as a bud and fan out */
-.fl{cursor:pointer}
+.branch{pointer-events:none}.fl{cursor:pointer;pointer-events:auto}
 .pt{transform:rotate(calc(var(--n)*8deg)) scale(.5,.62);transition:transform .9s var(--spring);transition-delay:calc(var(--d)*60ms)}
 .open>.pt,.opt input:checked+span .pt{transform:rotate(calc(var(--n)*72deg))}
 .mini .pt{transform:translateY(22px) rotate(calc(var(--n)*9deg)) scale(.85,.95)}
@@ -87,35 +86,55 @@ button,input{font:inherit;color:inherit}
 .open>.st,.opt input:checked+span .st{transform:scale(1)}
 .leaf{fill:var(--leaf)}
 
-.draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease-in-out}
-.draw.seen path{stroke-dashoffset:0}
-.orn{display:block;width:min(100%,430px);height:auto;margin:0 auto 38px;color:var(--coral)}
+/* floral corners; they grow out of the corner when first seen */
+.framed{padding:132px 56px}
+.corner{position:absolute;width:clamp(200px,34vw,400px);aspect-ratio:630/865;background:url(art/corner.webp) 0 0/100% 100%;pointer-events:none;
+  clip-path:inset(0 100% 100% 0);transition:clip-path 2.4s cubic-bezier(.3,0,.2,1)}
+.corner.a{left:14px;top:14px}.corner.b{right:14px;bottom:14px;transform:rotate(180deg)}
+.seen>.corner{clip-path:inset(0)}
 
-.band{display:block;position:relative;height:56px;overflow:hidden;background:var(--wine)}
-.band svg{position:absolute;left:-184px;width:calc(100% + 368px);height:56px;will-change:transform}
+.album{background:url(art/paper.webp) 0 0/900px,var(--blush);padding-inline:0}
+.album h2{padding:0 24px}
+.track{position:relative;display:flex;align-items:center;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 50vw 22px;cursor:grab;outline-offset:-4px}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.track figure{flex:none;scroll-snap-align:center;width:min(76vw,400px);aspect-ratio:4/5;padding:9px;background:#FFF6F2;border-radius:200px 200px 16px 16px;transform:scale(calc(1 - var(--o,0)*.12)) rotate(calc(var(--s,0)*2.5deg))}
+.track figure.wide{width:min(86vw,620px);aspect-ratio:4/3;border-radius:16px}
+.track img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none}
+.track figure.wide img{border-radius:9px}
+.nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:14px;font-variant-numeric:lining-nums tabular-nums}
+.nav button{width:52px;height:52px;border:0;border-radius:50%;background:var(--wine);color:#fff;cursor:pointer;display:grid;place-items:center}
+.nav button:hover{background:#611B31}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.nav span{min-width:52px;color:#642338}
+
+.band{position:relative;z-index:1;height:72px;margin-block:-10px;overflow:hidden;pointer-events:none}
+.band i{position:absolute;inset:0 -276px;background:url(art/band.webp) 0 0/276px 72px;will-change:transform}
+section::before,section::after{content:"";position:absolute;inset:-34px 0 auto;height:36px;pointer-events:none;background:inherit;-webkit-mask:url(art/edge.webp) 0 0/700px 36px repeat-x;mask:url(art/edge.webp) 0 0/700px 36px repeat-x}
+section::before{background-position:0 34px}
+section::after{background:url(art/rim.webp) 0 0/700px 36px repeat-x;-webkit-mask:none;mask:none}
 section{position:relative;padding:76px 24px}
 .in{position:relative;max-width:540px;margin:auto}
-h2{font-size:34px;line-height:1.2;margin-bottom:20px}
-.invite{background:var(--veil)}
-.invite .lead{font-size:20px}
+h2{font-size:42px;line-height:1.08;margin-bottom:20px}
+.invite{background:url(art/paper.webp) 0 0/900px,var(--veil)}
+.invite .lead{font-size:24px;line-height:1.4}
 .hosts{margin-top:36px}
-.host-names{font-size:31px;line-height:1.3}
+.host-names{font-size:38px;line-height:1.3}
 
-.when{background:var(--peach)}
-.date{font-size:26px;line-height:1.35}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);max-width:392px;margin:28px auto;font-variant-numeric:tabular-nums}
-.cal span{position:relative;aspect-ratio:1;display:grid;place-items:center;font-size:17px}
-.cal .wd{font-size:14px;color:#8A4A58}
-.cal .on{color:var(--wine);font-weight:500;font-size:20px;z-index:1}
+.when{background:url(art/paper.webp) 0 0/900px,var(--peach)}
+.date{font-size:32px;line-height:1.2}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);max-width:392px;margin:28px auto;font-variant-numeric:lining-nums tabular-nums}
+.cal span{position:relative;aspect-ratio:1;display:grid;place-items:center;font-size:22px}
+.cal .wd{font-size:19px;color:#8A4A58}
+.cal .on{color:var(--wine);font-weight:700;font-size:25px;z-index:1}
 .cal .on svg{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px;overflow:visible}
-.day .pt{fill:#F9A9B4;stroke:#E98596}
-.cal .on b{position:relative;font-weight:500;pointer-events:none}
-.left{font-size:24px;line-height:1.3}
+.cal .on b{position:relative;font-weight:700;pointer-events:none}
+.left{font-size:31px;line-height:1.3}
 
-.where{background:var(--blush);padding-bottom:0}
+.where{background:url(art/paper.webp) 0 0/900px,var(--blush);padding-bottom:0}
 .where,.where p{color:#642338}
-.venue{font-size:46px;line-height:1.2}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 32px;border:0;border-radius:27px;background:var(--wine);color:#fff;font-weight:500;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.venue{font-size:60px;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 32px;border:0;border-radius:27px;background:var(--wine);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
 .btn:hover{background:#611B31}.btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.6;cursor:wait}
 .where .btn{margin-top:24px}
@@ -125,9 +144,9 @@ h2{font-size:34px;line-height:1.2;margin-bottom:20px}
 .tp{transform:rotate(calc(var(--a)*.22)) scale(.82,1);transition:transform .8s var(--spring)}
 .open .tp{transform:rotate(var(--a)) scale(1.04,.97)}
 
-.rsvp{background:var(--veil)}
+.rsvp{background:url(art/paper.webp) 0 0/900px,var(--veil)}
 form{text-align:left}
-label.name{display:block;margin-bottom:8px;font-weight:500}
+label.name{display:block;margin-bottom:8px;font-weight:700}
 input[type=text]{width:100%;height:56px;padding:0 16px;border:1.5px solid #C77F86;border-radius:14px;background:#fff}
 fieldset{border:0;padding:0;margin:20px 0 24px;display:grid;gap:10px}
 .opt{position:relative;display:block;cursor:pointer}
@@ -141,35 +160,18 @@ form .btn{width:100%}
 .err:empty{display:none}
 .thanks{outline:0}
 .thanks svg{width:220px;height:170px;overflow:visible}
-.thanks p{font-size:20px}
+.thanks p{font-size:25px;line-height:1.3}
 .link{border:0;background:none;min-height:44px;margin-top:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--wine)}
-.demo{margin-top:16px;font-size:15px!important}
+.demo{margin-top:16px;font-size:19px!important}
 .bit{position:fixed;left:0;top:0;z-index:25;pointer-events:none}
 [hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media (min-width:800px){h2{font-size:44px}.date{font-size:32px}.hero .date{font-size:29px}section{padding-block:100px}.where{padding-bottom:0}}
+@media (min-width:800px){h2{font-size:58px}.date{font-size:40px}.hero .date{font-size:36px}section{padding-block:100px}.where{padding-bottom:0}.framed{padding-block:170px}.corner.a{left:max(28px,50vw - 560px);top:32px}.corner.b{right:max(28px,50vw - 560px);bottom:32px}}
 @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <!-- қошқар мүйіз, the ram's-horn ornament -->
-    <g id="horn" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
-      <path d="M0 24C0 4 8-12 23-12C39-12 42 9 28 11C19 12 16 3 23 0"/>
-      <path d="M0 24C0 4-8-12-23-12C-39-12-42 9-28 11C-19 12-16 3-23 0"/>
-    </g>
-    <radialGradient id="pet" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="46"><stop offset="0" stop-color="#F0788C"/><stop offset=".3" stop-color="#FFE3E0"/><stop offset=".7" stop-color="#FFF9F7"/><stop offset="1" stop-color="#F9AEB6"/></radialGradient>
-    <pattern id="vband" color="#FFF6F2" width="64" height="92" patternUnits="userSpaceOnUse">
-      <use href="#horn" transform="translate(32 28) scale(.62)"/><use href="#horn" transform="translate(32 62) scale(.62 -.62)"/>
-    </pattern>
-    <pattern id="hornband" color="#FAC3C2" width="92" height="56" patternUnits="userSpaceOnUse">
-      <use href="#horn" transform="translate(23 25) scale(.62)"/>
-      <use href="#horn" transform="translate(69 31) scale(.62 -.62)"/>
-    </pattern>
-  </defs>
-</svg>
 
 <nav class="lang" aria-label="Тіл / Язык">
   <button type="button" data-lang="kk">Қаз</button>
@@ -177,10 +179,9 @@ form .btn{width:100%}
 </nav>
 
 <div class="curtain" id="curtain" hidden>
-  <div class="half l"><svg aria-hidden="true"><rect width="64" height="100%" fill="url(#vband)"/></svg></div>
-  <div class="half r"><svg aria-hidden="true"><rect width="64" height="100%" fill="url(#vband)"/></svg></div>
+  <div class="half l"><i></i></div>
+  <div class="half r"><i></i></div>
   <button class="seal" id="seal" type="button">
-    <svg viewBox="-46 -18 92 62" aria-hidden="true"><use href="#horn"/><path d="M0 28L7 35L0 42L-7 35Z" fill="#7A2740"/></svg>
     <b data-t="title"></b><span data-t="open"></span>
   </button>
 </div>
@@ -190,45 +191,11 @@ form .btn{width:100%}
 <header class="hero">
   <!-- сәукеле with its veil -->
   <svg class="sau" id="sau" viewBox="0 0 400 700" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
-    <defs>
-      <linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#FFF8F4" stop-opacity=".72"/></linearGradient>
-      <linearGradient id="c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E77A74"/><stop offset=".4" stop-color="#F9A99C"/><stop offset="1" stop-color="#D9656A"/></linearGradient>
-      <clipPath id="cone"><path d="M176 112Q200 98 224 112L262 296Q200 318 138 296Z"/></clipPath>
-      <g id="drop">
-        <path d="M0 0V104" stroke="#B4505F" stroke-width="1.5"/>
-        <g fill="#FFF8F4" stroke="#B4505F" stroke-width="1.5"><circle cy="18" r="4.5"/><circle cy="34" r="4.5"/><circle cy="70" r="4.5"/><circle cy="86" r="4.5"/></g>
-        <path d="M0 42L9 52L0 62L-9 52Z" fill="#7A2740"/>
-        <path d="M0 100L8 122Q0 129-8 122Z" fill="#E77A74"/>
-      </g>
-    </defs>
-    <circle cx="200" cy="215" r="182" fill="#FFE8DC"/>
-    <g id="sun" color="#F7B3AC"></g>
-    <path d="M200 100C130 108 112 250 74 390C36 530-30 680-120 1100H520C430 680 364 530 326 390C288 250 270 108 200 100Z" fill="url(#v)"/>
-    <g fill="none" stroke="#EDB9AA" stroke-width="1.3" opacity=".8">
-      <path d="M170 116C132 180 124 300 96 410C66 530 20 700-30 1100"/>
-      <path d="M160 140C140 220 134 330 116 440C98 560 76 720 50 1100"/>
-      <path d="M230 116C268 180 276 300 304 410C334 530 380 700 430 1100"/>
-      <path d="M240 140C260 220 266 330 284 440C302 560 324 720 350 1100"/>
-    </g>
-    <!-- үкі plume -->
-    <g fill="#FFF8F4" stroke="#D98573" stroke-width="1.2">
-      <path d="M200 106C176 88 170 62 178 44C194 58 202 82 200 106Z"/>
-      <path d="M200 106C224 88 230 62 222 44C206 58 198 82 200 106Z"/>
-      <path d="M200 106C186 78 188 48 200 26C212 48 214 78 200 106Z"/>
-    </g>
-    <g clip-path="url(#cone)">
-      <rect x="130" y="90" width="140" height="230" fill="url(#c)"/>
-      <path d="M150 142Q200 158 250 142V152Q200 168 150 152Z M130 226Q200 246 270 226V236Q200 256 130 236Z" fill="#FFF8F4"/>
-      <g color="#FFF8F4">
-        <use href="#horn" transform="translate(200 194) scale(.8)"/>
-        <use href="#horn" transform="translate(200 270) scale(.95)"/>
-      </g>
-      <g fill="#7A2740"><circle cx="200" cy="128" r="6"/><circle cx="164" cy="262" r="4"/><circle cx="236" cy="262" r="4"/><circle cx="200" cy="184" r="4"/></g>
-    </g>
-    <!-- pendants and brim -->
+    <image href="art/saukele.webp" x="-120" y="0" width="640" height="1100"/>
+    <image id="sun" href="art/sun.webp" x="0" y="15" width="400" height="400"/>
+    <image href="art/saukele.webp" x="-120" y="0" width="640" height="1100" clip-path="url(#front)"/>
+    <defs><clipPath id="front"><path d="M160 0L160 98C128 112 110 260 74 390C36 530-30 680-120 1100H520C430 680 364 530 326 390C290 260 272 112 240 98L240 0Z"/></clipPath></defs>
     <g id="drops"></g>
-    <path d="M126 290Q200 318 274 290Q284 300 276 318Q200 346 124 318Q116 300 126 290Z" fill="#7A2740"/>
-    <g fill="#FFF8F4"><circle cx="146" cy="311" r="4"/><circle cx="173" cy="318" r="4"/><circle cx="200" cy="320" r="5.5"/><circle cx="227" cy="318" r="4"/><circle cx="254" cy="311" r="4"/></g>
   </svg>
   <svg class="branch" viewBox="0 0 400 420" aria-hidden="true"></svg>
   <svg class="branch r" viewBox="0 0 400 420" aria-hidden="true"></svg>
@@ -239,21 +206,19 @@ form .btn{width:100%}
   </div>
 </header>
 
-<div class="band" aria-hidden="true"><svg><rect width="100%" height="56" fill="url(#hornband)"/></svg></div>
+<div class="band" aria-hidden="true"><i></i></div>
 
-<section class="invite"><div class="in">
-  <svg class="orn draw" viewBox="0 0 430 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true">
-    <path pathLength="1" d="M215 112C215 60 238 18 274 18C312 18 318 66 286 70C264 72 256 50 272 42"/>
-    <path pathLength="1" d="M215 112C215 60 192 18 156 18C118 18 112 66 144 70C166 72 174 50 158 42"/>
-    <path pathLength="1" d="M215 112C250 92 300 112 340 92C376 74 372 34 344 38C326 42 328 62 344 62"/>
-    <path pathLength="1" d="M215 112C180 92 130 112 90 92C54 74 58 34 86 38C104 42 102 62 86 62"/>
-    <path pathLength="1" d="M340 92C370 104 396 98 418 80"/><path pathLength="1" d="M90 92C60 104 34 98 12 80"/>
-    <path pathLength="1" d="M215 66L227 48L215 30L203 48Z" stroke="#7A2740"/>
-  </svg>
+<section class="invite framed"><i class="corner a"></i><i class="corner b"></i><div class="in">
   <h2 data-t="greeting"></h2>
   <p class="lead" id="inviteText"></p>
   <div class="hosts"><p data-t="hosts"></p><p class="host-names" data-e="hosts"></p></div>
 </div></section>
+
+<section class="album">
+  <h2 id="albumTitle"></h2>
+  <div class="track" id="track" tabindex="0" role="region" aria-labelledby="albumTitle"><figure class="wide"><img src="photos/1.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure class="wide"><img src="photos/2.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure><img src="photos/3.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure><img src="photos/4.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure class="wide"><img src="photos/5.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure><img src="photos/6.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure><img src="photos/7.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure><img src="photos/8.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure><img src="photos/9.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></figure></div>
+  <div class="nav"><button type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button><span id="count"></span><button type="button" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div>
+</section>
 
 <section class="when"><div class="in">
   <h2 data-t="when"></h2>
@@ -272,7 +237,7 @@ form .btn{width:100%}
 </div>
 <svg class="field" id="field" aria-hidden="true"></svg></section>
 
-<section class="rsvp"><div class="in">
+<section class="rsvp framed"><i class="corner a"></i><i class="corner b"></i><div class="in">
   <h2 data-t="rsvp"></h2>
   <form id="form" novalidate>
     <label class="name" for="name" data-t="name"></label>
@@ -294,13 +259,13 @@ form .btn{width:100%}
   </div>
 </div></section>
 
-<div class="band" aria-hidden="true"><svg><rect width="100%" height="56" fill="url(#hornband)"/></svg></div>
+<div class="band" aria-hidden="true"><i></i></div>
 </main>
 
 <script>
 const T = {
   kk: {
-    title:"Қыз ұзату", greeting:"Құрметті ағайын-туыс, құда-жекжат, дос-жарандар!",
+    title:"Қыз ұзату", greeting:"Құрметті ағайын-\u2060туыс, құда-\u2060жекжат, дос-\u2060жарандар!",
     invite:n=>`Сіздерді аяулы қызымыз ${n} ұзату тойына арналған салтанатты дастарханымыздың қадірлі қонағы болуға шақырамыз!`,
     hosts:"Той иелері", when:"Той уақыты", where:"Мекенжайы", map:"Картадан ашу",
     rsvp:"Тойға келесіз бе?", name:"Аты-жөніңіз", yes:"Келемін", couple:"Жұбайыммен келемін", no:"Өкінішке орай, келе алмаймын",
@@ -312,7 +277,7 @@ const T = {
     days:["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"],
     wd:["Дс","Сс","Ср","Бс","Жм","Сб","Жс"],
     short:(d,m,y)=>`${d}\u00a0${m} ${y}`, full:(d,m,y,w,t)=>`${y} жылғы ${d}\u00a0${m}, ${w}${t && `, сағат ${t}`}`,
-    left:n=>`Тойға ${n} күн қалды`, today:"Той бүгін!", open:"Шымылдықты ашу", hint:"Гүлдерді түртіп көріңіз", timeLater:"Басталу уақыты кейінірек хабарланады"
+    left:n=>`Тойға ${n} күн қалды`, today:"Той бүгін!", open:"Шымылдықты ашу", hint:"Гүлдерді түртіп көріңіз", album:n=>`Аяулы қызымыз ${n}`, photo:"Сурет", prev:"Алдыңғы сурет", next:"Келесі сурет", timeLater:"Басталу уақыты кейінірек хабарланады"
   },
   ru: {
     title:"Қыз ұзату", greeting:"Дорогие родные, сваты и друзья!",
@@ -327,7 +292,7 @@ const T = {
     days:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],
     wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
     short:(d,m,y)=>`${d}\u00a0${m} ${y}`, full:(d,m,y,w,t)=>`${d}\u00a0${m} ${y}, ${w}${t && `, ${t}`}`,
-    left:n=>`Осталось дней: ${n}`, today:"Той сегодня!", open:"Открыть занавес", hint:"Коснитесь цветов", timeLater:"Время начала сообщим позже"
+    left:n=>`Осталось дней: ${n}`, today:"Той сегодня!", open:"Открыть занавес", hint:"Коснитесь цветов", album:n=>`Наша любимая ${n}`, photo:"Фото", prev:"Предыдущее фото", next:"Следующее фото", timeLater:"Время начала сообщим позже"
   }
 };
 const $ = id => document.getElementById(id);
@@ -352,6 +317,9 @@ function render(){
   $("fullDate").textContent = t.full(D,m,Y,t.days[w],time);
   $("timeLater").hidden = !!time;
   $("inviteText").textContent = t.invite(e.brideOf);
+  $("albumTitle").textContent = t.album(e.bride);
+  $("prev").ariaLabel = t.prev; $("next").ariaLabel = t.next;
+  document.querySelectorAll(".track img").forEach((m,i) => m.alt = `${t.photo} ${i+1}`);
   $("map").href = EVENT.mapUrl;
   // Days are counted by the calendar in Kazakhstan (UTC+5)
   const n = Math.round((Date.UTC(Y,M-1,D) - Math.floor((Date.now()+5*36e5)/864e5)*864e5)/864e5);
@@ -403,63 +371,52 @@ const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
 
 // A blossom seen from the front. Folded petals make the bud.
 function blossom(x, y, k, turn=0, stamens=true, cls=""){
-  const p = [2,-2,1,-1,0].map((n,d) => `<path class="pt" style="--n:${n};--d:${d}" fill="url(#pet)" stroke="#F19AA6" stroke-width="1" d="M0 0C-17-8-24-32-9-43Q-3-46 0-40Q3-46 9-43C24-32 17-8 0 0Z"/>`).join("");
-  const s = stamens ? `<g class="st">${[...Array(9)].map((_,i)=>`<g transform="rotate(${i*40})"><path d="M0-4V-15" stroke="#E0607A" stroke-width="1.3"/><circle cy="-16" r="2.4" fill="#FFC65C"/></g>`).join("")}<circle r="4.5" fill="#E0607A"/></g>` : "";
+  const deep = cls === "day";
+  const p = [2,-2,1,-1,0].map((n,d) => `<image class="pt" style="--n:${n};--d:${d}" href="art/petal${deep?3:1+d%2}.webp" x="-28" y="-50" width="56" height="54"/>`).join("");
+  const s = stamens ? '<image class="st" href="art/stamen.webp" x="-22" y="-22" width="44" height="44"/>' : "";
   return `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${k})"><g class="fl ${cls}"><circle r="46" fill="transparent"/>${p}${s}</g></g>`;
 }
 function tulip(x, y, h, k, c, i, cls=""){
-  const petal = "M0 0C-23-8-25-42 0-64C25-42 23-8 0 0Z";
-  const head = [[-22,c[2]],[22,c[2]],[-40,c[1]],[40,c[1]],[0,c[0]]].map(([a,f]) => `<path class="tp" style="--a:${a}deg" fill="${f}" d="${petal}"/>`).join("");
+  const head = [[-22,2],[22,2],[-40,1],[40,1],[0,0]].map(([a,m]) => `<image class="tp" style="--a:${a}deg" href="art/tulip${c}${m}.webp" x="-28" y="-68" width="56" height="72"/>`).join("");
   return `<g class="tu ${cls}" data-x="${x}" transform="translate(${x} ${y})"><g class="lean">
-    <path d="M0 8Q${i%2?7:-7} ${-h/2} 0 ${-h}" stroke="#7E9F74" stroke-width="5" fill="none"/>
-    <path class="leaf" d="M0 6C-26-14-34-${h*.42} -24-${h*.66} C-12-${h*.4} -2-26 0 6Z"/><path fill="#A3BE97" d="M0 6C24-10 32-${h*.32} 26-${h*.52} C12-${h*.34} 4-22 0 6Z"/>
+    <path d="M0 8Q${i%2?7:-7} ${-h/2} 0 ${-h}" stroke="#8FB183" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M2 8Q${i%2?9.5:-4.5} ${-h/2} 2 ${-h}" stroke="#4B6B4A" stroke-opacity=".5" stroke-width=".9" fill="none"/>
+    <image href="art/leafa.webp" preserveAspectRatio="none" x="-38" y="${-h*.72}" width="44" height="${h*.72+10}"/><image href="art/leafb.webp" preserveAspectRatio="none" x="-6" y="${-h*.58}" width="42" height="${h*.58+10}"/>
     <g transform="translate(0 ${-h}) scale(${k})">${head}</g></g></g>`;
 }
-const TULIPS = [["#F58D86","#EE756F","#D95B62"],["#FFD0BC","#FDB8A2","#F49A88"],["#FFF3EC","#FFE0D6","#F9C3B8"],["#EE7C93","#DE6480","#C34B6B"]];
 
 const spots = [[62,46,.8,-20],[190,50,.72,25],[252,86,.95,50],[132,104,1.1,10],[90,192,.78,-60],[172,182,1.15,30],[60,264,.95,200],[208,284,.9,80],[206,372,.75,170]];
 document.querySelectorAll(".branch").forEach(b => {
-  const leaf = (x,y,a) => `<path class="leaf" transform="translate(${x} ${y}) rotate(${a})" d="M0 0C10-16 30-18 44-4C30 8 12 10 0 0Z"/>`;
-  b.innerHTML = `<g fill="none" stroke="#9B5A55" stroke-linecap="round"><path stroke-width="9" d="M-12 18C70 38 130 90 170 170"/><path stroke-width="6" d="M168 166C196 224 214 300 206 372"/><path stroke-width="5" d="M58 44C130 36 190 48 252 86M138 118C92 160 70 200 60 262"/></g>`
-    + leaf(100,56,-60)+leaf(158,150,-25)+leaf(196,236,160)+leaf(110,142,170)+leaf(212,330,-10)+leaf(222,68,-70)+leaf(74,222,150)
+  b.innerHTML = '<image href="art/branch.webp" width="400" height="420"/>'
     + spots.map(p => blossom(...p)).join("");
 });
 document.querySelectorAll(".mini").forEach(m => m.innerHTML = blossom(50,52,1,0));
 
-$("sun").innerHTML = [...Array(20)].map((_,i) => `<use href="#horn" transform="rotate(${i*18} 200 215) translate(200 50) scale(.62)"/>`).join("");
-const drops = [[138,308,1],[262,308,1],[157,316,.76],[243,316,.76],[176,322,.4],[200,324,.46],[224,322,.4]].map(([x,y,k],i) => ({x,y,k,a:0,v:0,f:.8+rnd(i)*.5}));
-$("drops").innerHTML = drops.map(() => '<use href="#drop"/>').join("");
+const drops = [[138,320,.95],[262,320,.95],[157,327,.74],[243,327,.74],[177,332,.4],[200,334,.46],[223,332,.4]].map(([x,y,k],i) => ({x,y,k,a:0,v:0,f:.8+rnd(i)*.5}));
+$("drops").innerHTML = drops.map(() => '<g><rect x="-13" y="6" width="26" height="124" fill="transparent"/><image href="art/drop.webp" x="-14" y="-3" width="28" height="134"/></g>').join("");
 const dropEls = [...$("drops").children];
-let swinging = false;
-function swing(force=0){
-  if (calm) force = 0;
-  drops.forEach(d => d.v += force*d.f);
-  if (!swinging) { swinging = true; requestAnimationFrame(step) }
+const place = (d,i) => dropEls[i].setAttribute("transform", `translate(${d.x} ${d.y}) rotate(${d.a.toFixed(2)}) scale(${d.k})`);
+// A pendant swings gently, and only when the pointer touches that pendant
+function swing(d, i){
+  d.v = (d.v - d.a*.006)*.978; d.a += d.v; place(d,i);
+  if (Math.abs(d.v)+Math.abs(d.a)*.08 > .012) requestAnimationFrame(() => swing(d,i));
+  else { d.a = d.v = 0; d.on = false; place(d,i) }
 }
-function step(){
-  let energy = 0;
-  drops.forEach((d,i) => {
-    d.v = (d.v - d.a*.018/d.k**.5)*.975; d.a = Math.max(-38, Math.min(38, d.a+d.v));
-    energy += Math.abs(d.v)+Math.abs(d.a)*.1;
-    dropEls[i].setAttribute("transform", `translate(${d.x} ${d.y}) rotate(${d.a.toFixed(2)}) scale(${d.k})`);
+drops.forEach((d,i) => {
+  place(d,i);
+  dropEls[i].addEventListener("pointerenter", e => {
+    if (calm) return;
+    d.v = e.movementX < 0 ? .5 : -.5;
+    if (!d.on) { d.on = true; swing(d,i) }
   });
-  if (energy > .05) requestAnimationFrame(step); else swinging = false;
-}
-swing();
-$("sau").parentElement.addEventListener("pointermove", e => { if (e.movementX) swing(Math.max(-1.2, Math.min(1.2, e.movementX*.03))) });
+});
 
 // Loose petals, and шашу: sweets, coins and petals thrown for joy
-const BITS = {
-  petal: c => `<svg width="18" height="22" viewBox="-12 -24 24 26"><path fill="${c}" d="M0 0C-10-4-13-18-4-23Q0-21 4-23C13-18 10-4 0 0Z"/></svg>`,
-  coin: () => `<svg width="18" height="18" viewBox="-10 -10 20 20"><circle r="9" fill="#FFC65C"/><circle r="5.5" fill="none" stroke="#D98F2B" stroke-width="1.6"/></svg>`,
-  sweet: c => `<svg width="34" height="18" viewBox="-17 -9 34 18"><path fill="${c}" d="M-16-7L-6 0L-16 7ZM16-7L6 0L16 7Z"/><ellipse rx="9" ry="7" fill="${c}"/><path d="M-3-6Q1 0-3 6M3-6Q7 0 3 6" stroke="#fff" stroke-width="1.8" fill="none"/></svg>`
-};
+const BITS = {petal:["petal1",22,21], petal3:["petal3",22,21], coin:["coin",22,22], sweet:["sweet0",38,22], sweet1:["sweet1",38,22]};
 function toss(x, y, n, kinds, power){
   if (calm) return;
-  const colors = ["#F9AEB6","#FFD0BC","#EE7C93","#F58D86"];
   for (let i=0;i<n;i++) {
     const el = document.createElement("div"); el.className = "bit"; el.setAttribute("aria-hidden","true");
-    el.innerHTML = BITS[kinds[i%kinds.length]](colors[Math.floor(Math.random()*4)]);
+    const [art,w,h] = BITS[kinds[i%kinds.length]], im = new Image(w,h); im.src = `art/${art}.webp`; im.alt = ""; el.append(im);
     document.body.append(el);
     const dx = (Math.random()-.5)*power*2, up = -Math.random()*power*1.1, fall = innerHeight-y+60, spin = (Math.random()-.5)*900;
     const at = (px,py,a) => `translate(${x+px}px,${y+py}px) rotate(${a}deg)`;
@@ -496,7 +453,7 @@ const seen = new IntersectionObserver(es => es.forEach(e => {
   e.target.classList.add("seen");
   e.target.querySelector(".fl")?.classList.add("open");
   if (e.target.id === "field") wave();
-}), {threshold:.4});
+}), {threshold:.3});
 
 // The tulip field opens around the pointer or finger, and closes again behind it
 const field = $("field"); let tulips = [], fieldW = 0;
@@ -505,7 +462,7 @@ function plant(){
   if (!w || w === fieldW) return;
   fieldW = w; field.setAttribute("viewBox", `0 0 ${w} 250`);
   const n = Math.round(w/40);
-  field.innerHTML = [...Array(n)].map((_,i) => tulip(Math.round((i+.5)*w/n+(rnd(i)-.5)*14), 250, Math.round(80+rnd(i+50)*88), +(.72+rnd(i+90)*.3).toFixed(2), TULIPS[Math.floor(rnd(i+20)*4)], i, calm?"open":"")).join("");
+  field.innerHTML = [...Array(n)].map((_,i) => tulip(Math.round((i+.5)*w/n+(rnd(i)-.5)*14), 250, Math.round(80+rnd(i+50)*88), +(.72+rnd(i+90)*.3).toFixed(2), Math.floor(rnd(i+20)*4), i, calm?"open":"")).join("");
   tulips = [...field.children].map(el => ({el, x:+el.dataset.x, t:0}));
 }
 function bloomTulip(t, ms){ t.el.classList.add("open"); clearTimeout(t.t); if (!calm) t.t = setTimeout(() => { t.el.classList.remove("open"); t.el.style.setProperty("--l","0deg") }, ms) }
@@ -517,33 +474,60 @@ function touchField(e){
 field.addEventListener("pointermove", touchField); field.addEventListener("pointerdown", touchField);
 plant(); addEventListener("resize", plant);
 
-$("bouquet").innerHTML = tulip(70,168,92,.8,TULIPS[0],1)+tulip(150,168,92,.8,TULIPS[3],2)+tulip(110,168,112,.9,TULIPS[1],3)+blossom(84,122,.62,10)+blossom(136,122,.62,-20)+blossom(110,140,.7,35);
+$("bouquet").innerHTML = tulip(70,168,92,.8,0,1)+tulip(150,168,92,.8,3,2)+tulip(110,168,112,.9,1,3)+blossom(84,122,.62,10)+blossom(136,122,.62,-20)+blossom(110,140,.7,35);
 async function celebrate(coming){
   const parts = $("bouquet").querySelectorAll(".tu,.fl");
   parts.forEach(p => p.classList.remove("open")); await wait(150);
-  if (coming) for (const at of [.2,.5,.8]) toss(innerWidth*at, innerHeight*.45, 24, ["petal","sweet","petal","coin"], Math.min(innerWidth*.3,260));
+  if (coming) for (const at of [.2,.5,.8]) toss(innerWidth*at, innerHeight*.45, 24, ["petal","sweet","petal3","coin","sweet1"], Math.min(innerWidth*.3,260));
   for (const p of parts) { p.classList.add("open"); await wait(110) }
 }
 
-const bands = document.querySelectorAll(".band svg"); let lastY = scrollY;
+const bands = document.querySelectorAll(".band i");
 if (!calm) addEventListener("scroll", () => {
   const y = scrollY;
-  if (y < innerHeight) { swing(Math.max(-1.5, Math.min(1.5, (y-lastY)*.03))); $("sun").setAttribute("transform", `rotate(${(y*.05).toFixed(2)} 200 215)`) }
-  bands.forEach((b,i) => b.style.transform = `translateX(${(i%2?-1:1)*(y*.12%92)}px)`);
-  lastY = y;
+  if (y < innerHeight) $("sun").setAttribute("transform", `rotate(${(y*.05).toFixed(2)} 200 215)`);
+  bands.forEach((b,i) => b.style.transform = `translateX(${(i%2?-1:1)*(y*.12%276)}px)`);
 }, {passive:true});
 
-// Opening: the curtain parts, the pendants swing, then the branches bloom
+// Photo album: swipe, drag, arrow keys or buttons
+const track = $("track"), figs = [...track.children]; let now = 0, drag = null;
+const centre = f => f.offsetLeft+f.offsetWidth/2-track.clientWidth/2;
+function look(){
+  const mid = track.scrollLeft+track.clientWidth/2; let best = 1e9;
+  figs.forEach((f,i) => {
+    const d = f.offsetLeft+f.offsetWidth/2-mid, o = Math.max(-1, Math.min(1, d/f.offsetWidth));
+    if (!calm) { f.style.setProperty("--o", Math.abs(o).toFixed(3)); f.style.setProperty("--s", o.toFixed(3)) }
+    if (Math.abs(d) < best) { best = Math.abs(d); now = i }
+  });
+  $("count").textContent = `${now+1} / ${figs.length}`;
+}
+const go = i => track.scrollTo({left:centre(figs[(i+figs.length)%figs.length]), behavior:calm?"auto":"smooth"});
+track.addEventListener("scroll", look, {passive:true});
+$("prev").onclick = () => go(now-1); $("next").onclick = () => go(now+1);
+track.onkeydown = e => { const d = {ArrowLeft:-1,ArrowRight:1}[e.key]; if (d) { e.preventDefault(); go(now+d) } };
+track.onpointerdown = e => { if (e.pointerType === "mouse" && e.button === 0) { drag = {x:e.clientX, l:track.scrollLeft, i:now}; track.setPointerCapture(e.pointerId); track.classList.add("drag") } };
+track.onpointermove = e => { if (drag) track.scrollLeft = drag.l-(e.clientX-drag.x) };
+track.onpointerup = track.onpointercancel = e => {
+  if (!drag) return;
+  const d = e.clientX-drag.x, i = drag.i; drag = null;
+  go(Math.abs(d) > 40 && now === i ? Math.max(0, Math.min(figs.length-1, i-Math.sign(d))) : now);
+  const done = () => { clearTimeout(t); track.removeEventListener("scrollend", done); if (!drag) track.classList.remove("drag") }, t = setTimeout(done, calm ? 0 : 1600);
+  track.addEventListener("scrollend", done);
+};
+const recentre = () => { track.scrollLeft = centre(figs[now]); look() };
+recentre(); addEventListener("resize", recentre);
+
+// Opening: the curtain parts, then the branches bloom
 async function reveal(){
   $("curtain").classList.add("opened"); $("main").inert = false; document.documentElement.classList.remove("locked");
-  await wait(700); swing(2.4);
+  await wait(700);
   const [l, r] = [...document.querySelectorAll(".branch")].map(b => [...b.querySelectorAll(".fl")]);
   (async () => { await wait(1100); $("curtain").hidden = true })();
   for (let i=0;i<l.length;i++) { if (calm || i%4 !== 3) { l[i].classList.add("open"); r[i].classList.add("open") } await wait(130) }
 }
 $("main").inert = true;
 $("seal").onclick = reveal;
-document.querySelectorAll(".draw,#field").forEach(e => seen.observe(e));
+document.querySelectorAll(".framed,#field").forEach(e => seen.observe(e));
 
 render();
 if (reply) { reveal(); $("curtain").hidden = true; $("bouquet").querySelectorAll(".tu,.fl").forEach(p => p.classList.add("open")) }
