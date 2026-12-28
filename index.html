@@ -189,6 +189,7 @@ form .btn{width:100%}
 <section><div class="in">
   <h2 data-t="when"></h2>
   <p class="date" id="fullDate"></p>
+  <p id="timeLater" data-t="timeLater"></p>
   <div class="cal" id="cal" aria-hidden="true"></div>
   <p id="left"></p>
 </div></section>
@@ -239,7 +240,7 @@ const T = {
     days:["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"],
     wd:["Дс","Сс","Ср","Бс","Жм","Сб","Жс"],
     short:(d,m,y)=>`${d} ${m} ${y}`, full:(d,m,y,w,t)=>`${y} жылғы ${d} ${m}, ${w}${t && `, сағат ${t}`}`,
-    left:n=>`Тойға ${n} күн қалды`, today:"Той бүгін!"
+    left:n=>`Тойға ${n} күн қалды`, today:"Той бүгін!", timeLater:"Басталу уақыты кейінірек хабарланады"
   },
   ru: {
     title:"Қыз ұзату", greeting:"Дорогие родные, сваты и друзья!",
@@ -254,7 +255,7 @@ const T = {
     days:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],
     wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
     short:(d,m,y)=>`${d} ${m} ${y}`, full:(d,m,y,w,t)=>`${d} ${m} ${y}, ${w}${t && `, ${t}`}`,
-    left:n=>`Осталось дней: ${n}`, today:"Той сегодня!"
+    left:n=>`Осталось дней: ${n}`, today:"Той сегодня!", timeLater:"Время начала сообщим позже"
   }
 };
 const $ = id => document.getElementById(id);
@@ -277,6 +278,7 @@ function render(){
   const m = t.months[M-1], first = new Date(Date.UTC(Y,M-1,1)), w = new Date(Date.UTC(Y,M-1,D)).getUTCDay();
   $("heroDate").textContent = t.short(D,m,Y);
   $("fullDate").textContent = t.full(D,m,Y,t.days[w],time);
+  $("timeLater").hidden = !!time;
   $("inviteText").textContent = t.invite(e.brideOf);
   $("map").href = EVENT.mapUrl;
   // Days are counted by the calendar in Kazakhstan (UTC+5)
