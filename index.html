@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Қыз ұзату – Алтынай</title>
+<meta property="og:title" content="Қыз ұзату – Алтынай">
+<meta property="og:description" content="17 наурыз 2027. Сіздерді тойымызға шақырамыз!">
+<meta name="theme-color" content="#FBE1D5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,500&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+
+<script>
+/* ===== EDIT THE INVITATION DETAILS HERE ===== */
+const EVENT = {
+  start: "2027-03-17",                  // add the time like this: "2027-03-17T18:00"
+  mapUrl: "https://2gis.kz/almaty/geo/70000001099177536",            // link to the venue in 2GIS
+  rsvpUrl: "https://script.google.com/macros/s/AKfycbwheOZbYCKjQy_iWpuoXUMpsC2-B9nJv4J-t-R7e70Wal023d2MrgcNdqh6tqQx9F3F/exec", // Google Apps Script link (see rsvp-script.gs)
+  kk: {
+    bride: "Алтынай",
+    brideOf: "Алтынайдың",              // the name with the -ның/-дың/-тың ending
+    hosts: "Марат пен Гүлайша",
+    venue: "Sadea",
+    address: "Алматы қаласы"
+  },
+  ru: {
+    bride: "Алтынай",
+    brideOf: "Алтынай",
+    hosts: "Марат и Гулайша",
+    venue: "Sadea",
+    address: "Алматы"
+  }
+};
+</script>
+
+<style>
+:root{
+  --peach:#FBE1D5; --blush:#F5C9BC; --veil:#FFF8F4; --coral:#D98573;
+  --wine:#74333A; --text:#6B4545;
+  --display:"Cormorant",Georgia,serif; --body:"Golos Text",system-ui,sans-serif;
+}
+*,*::before{box-sizing:border-box;margin:0}
+body{background:var(--peach);color:var(--text);font:400 17px/1.6 var(--body);text-align:center;-webkit-text-size-adjust:100%}
+h1,h2,.date,.host-names,.venue{font-family:var(--display);font-weight:500;color:var(--wine);text-wrap:balance}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+
+.lang{position:absolute;z-index:2;top:14px;right:14px;display:flex}
+.lang button{min-width:44px;min-height:44px;border:0;background:none;cursor:pointer;color:var(--wine);font-size:15px}
+.lang button[aria-pressed=true]{font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:linear-gradient(#F7CDBF,#FBE1D5 75%)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero-text{position:absolute;inset:auto 20px 5vh}
+.hero-text p{font-size:18px;color:var(--wine)}
+.hero h1{font-style:italic;font-size:clamp(68px,20vw,104px);line-height:1.05;padding-bottom:.08em}
+.hero .date{font-size:27px;line-height:1.3}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+.sway.b{animation-delay:-2.5s}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+
+.band{display:block;width:100%;height:44px;color:var(--coral);background:var(--veil)}
+section{padding:72px 24px}
+.in{max-width:500px;margin:auto}
+h2{font-size:38px;line-height:1.15;margin-bottom:20px}
+.invite{background:var(--veil)}
+.invite .lead{font-size:19px}
+.hosts{margin-top:36px}
+.host-names{font-size:32px;line-height:1.3}
+
+.cal{display:grid;grid-template-columns:repeat(7,1fr);max-width:350px;margin:24px auto;font-variant-numeric:tabular-nums}
+.cal span{aspect-ratio:1;display:grid;place-items:center;font-size:16px}
+.cal .wd{font-size:14px;color:#8A5C58}
+.cal .on{background:var(--wine);color:#fff;border-radius:50%;font-weight:500}
+.date{font-size:28px;line-height:1.3}
+.where{background:var(--blush)}
+.where,.where p{color:#5F3438}
+.venue{font-size:32px;line-height:1.25}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 30px;border:0;border-radius:26px;background:var(--wine);color:#fff;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{background:#5E272E}
+.btn:disabled{opacity:.6;cursor:wait}
+.where .btn{margin-top:24px}
+
+.rsvp{background:var(--veil)}
+form{text-align:left}
+label.name{display:block;margin-bottom:8px;font-weight:500}
+input[type=text]{width:100%;height:54px;padding:0 16px;border:1.5px solid #C98D80;border-radius:12px;background:#fff}
+fieldset{border:0;padding:0;margin:20px 0 24px;display:grid;gap:10px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0}
+.opt span{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 16px;border:1.5px solid #E5B9AC;border-radius:12px;background:#fff}
+.opt span::before{content:"";flex:none;width:20px;height:20px;border:1.5px solid #B9796E;border-radius:50%}
+.opt input:checked+span{border-color:var(--wine);background:#FDEBE3;color:var(--wine)}
+.opt input:checked+span::before{border:6px solid var(--wine)}
+.opt input:focus-visible+span{outline:2px solid var(--wine);outline-offset:3px}
+form .btn{width:100%}
+.err{color:#A3212D;margin-top:10px}
+.err:empty{display:none}
+.thanks p{font-size:19px}
+.link{border:0;background:none;min-height:44px;margin-top:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--wine)}
+.demo{margin-top:16px;font-size:15px!important}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){.sway{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- қошқар мүйіз, the ram's-horn ornament -->
+    <g id="horn" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+      <path d="M0 24C0 4 8-12 23-12C39-12 42 9 28 11C19 12 16 3 23 0"/>
+      <path d="M0 24C0 4-8-12-23-12C-39-12-42 9-28 11C-19 12-16 3-23 0"/>
+    </g>
+    <pattern id="hornband" color="#D98573" width="92" height="44" patternUnits="userSpaceOnUse">
+      <use href="#horn" transform="translate(23 20) scale(.5)"/>
+      <use href="#horn" transform="translate(69 24) scale(.5 -.5)"/>
+    </pattern>
+  </defs>
+</svg>
+
+<nav class="lang" aria-label="Тіл / Язык">
+  <button type="button" data-lang="kk">Қаз</button>
+  <button type="button" data-lang="ru">Рус</button>
+</nav>
+
+<main>
+<header class="hero">
+  <!-- сәукеле with its veil -->
+  <svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+    <defs>
+      <linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#FFF8F4" stop-opacity=".72"/></linearGradient>
+      <linearGradient id="c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D98573"/><stop offset=".45" stop-color="#EDA693"/><stop offset="1" stop-color="#CF7767"/></linearGradient>
+      <clipPath id="cone"><path d="M176 112Q200 98 224 112L262 296Q200 318 138 296Z"/></clipPath>
+      <g id="drop">
+        <path d="M0 0V104" stroke="#B9655A" stroke-width="1.5"/>
+        <g fill="#FFF8F4" stroke="#B9655A" stroke-width="1.5"><circle cy="18" r="4.5"/><circle cy="34" r="4.5"/><circle cy="70" r="4.5"/><circle cy="86" r="4.5"/></g>
+        <path d="M0 42L9 52L0 62L-9 52Z" fill="#74333A"/>
+        <path d="M0 100L8 122Q0 129-8 122Z" fill="#D98573"/>
+      </g>
+    </defs>
+    <path d="M200 100C130 108 112 250 74 390C36 530-30 680-120 1100H520C430 680 364 530 326 390C288 250 270 108 200 100Z" fill="url(#v)"/>
+    <g fill="none" stroke="#EDB9AA" stroke-width="1.3" opacity=".8">
+      <path d="M170 116C132 180 124 300 96 410C66 530 20 700-30 1100"/>
+      <path d="M160 140C140 220 134 330 116 440C98 560 76 720 50 1100"/>
+      <path d="M230 116C268 180 276 300 304 410C334 530 380 700 430 1100"/>
+      <path d="M240 140C260 220 266 330 284 440C302 560 324 720 350 1100"/>
+    </g>
+    <!-- үкі plume -->
+    <g fill="#FFF8F4" stroke="#D98573" stroke-width="1.2">
+      <path d="M200 106C176 88 170 62 178 44C194 58 202 82 200 106Z"/>
+      <path d="M200 106C224 88 230 62 222 44C206 58 198 82 200 106Z"/>
+      <path d="M200 106C186 78 188 48 200 26C212 48 214 78 200 106Z"/>
+    </g>
+    <g clip-path="url(#cone)">
+      <rect x="130" y="90" width="140" height="230" fill="url(#c)"/>
+      <path d="M150 142Q200 158 250 142V152Q200 168 150 152Z M130 226Q200 246 270 226V236Q200 256 130 236Z" fill="#FFF8F4"/>
+      <g color="#FFF8F4">
+        <use href="#horn" transform="translate(200 194) scale(.8)"/>
+        <use href="#horn" transform="translate(200 270) scale(.95)"/>
+      </g>
+      <g fill="#74333A"><circle cx="200" cy="128" r="6"/><circle cx="164" cy="262" r="4"/><circle cx="236" cy="262" r="4"/><circle cx="200" cy="184" r="4"/></g>
+    </g>
+    <!-- pendants and brim -->
+    <g class="sway"><use href="#drop" x="138" y="312"/></g>
+    <g class="sway b"><use href="#drop" x="262" y="312"/></g>
+    <g class="sway b"><use href="#drop" transform="translate(156 318) scale(.78)"/></g>
+    <g class="sway"><use href="#drop" transform="translate(244 318) scale(.78)"/></g>
+    <path d="M126 290Q200 318 274 290Q284 300 276 318Q200 346 124 318Q116 300 126 290Z" fill="#74333A"/>
+    <g fill="#FFF8F4"><circle cx="146" cy="311" r="4"/><circle cx="173" cy="318" r="4"/><circle cx="200" cy="320" r="5.5"/><circle cx="227" cy="318" r="4"/><circle cx="254" cy="311" r="4"/></g>
+  </svg>
+  <div class="hero-text">
+    <p data-t="title"></p>
+    <h1 data-e="bride"></h1>
+    <p class="date" id="heroDate"></p>
+  </div>
+</header>
+
+<svg class="band" aria-hidden="true"><rect width="100%" height="44" fill="url(#hornband)"/></svg>
+
+<section class="invite"><div class="in">
+  <h2 data-t="greeting"></h2>
+  <p class="lead" id="inviteText"></p>
+  <div class="hosts"><p data-t="hosts"></p><p class="host-names" data-e="hosts"></p></div>
+</div></section>
+
+<section><div class="in">
+  <h2 data-t="when"></h2>
+  <p class="date" id="fullDate"></p>
+  <div class="cal" id="cal" aria-hidden="true"></div>
+  <p id="left"></p>
+</div></section>
+
+<section class="where"><div class="in">
+  <h2 data-t="where"></h2>
+  <p class="venue" data-e="venue"></p>
+  <p data-e="address"></p>
+  <a class="btn" id="map" target="_blank" rel="noopener" data-t="map"></a>
+</div></section>
+
+<section class="rsvp"><div class="in">
+  <h2 data-t="rsvp"></h2>
+  <form id="form" novalidate>
+    <label class="name" for="name" data-t="name"></label>
+    <input type="text" id="name" maxlength="100" autocomplete="name" aria-describedby="err">
+    <fieldset>
+      <legend class="vh" data-t="rsvp"></legend>
+      <label class="opt"><input type="radio" name="answer" value="yes" checked><span data-t="yes"></span></label>
+      <label class="opt"><input type="radio" name="answer" value="couple"><span data-t="couple"></span></label>
+      <label class="opt"><input type="radio" name="answer" value="no"><span data-t="no"></span></label>
+    </fieldset>
+    <button class="btn" id="send" data-t="send"></button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <div class="thanks" id="thanks" tabindex="-1" hidden>
+    <p id="thanksText"></p>
+    <p class="demo" id="demo" data-t="demo" hidden></p>
+    <button type="button" class="link" id="change" data-t="change"></button>
+  </div>
+</div></section>
+
+<svg class="band" aria-hidden="true"><rect width="100%" height="44" fill="url(#hornband)"/></svg>
+</main>
+
+<script>
+const T = {
+  kk: {
+    title:"Қыз ұзату", greeting:"Құрметті ағайын-туыс, құда-жекжат, дос-жарандар!",
+    invite:n=>`Сіздерді аяулы қызымыз ${n} ұзату тойына арналған салтанатты дастарханымыздың қадірлі қонағы болуға шақырамыз!`,
+    hosts:"Той иелері", when:"Той уақыты", where:"Мекенжайы", map:"Картадан ашу",
+    rsvp:"Тойға келесіз бе?", name:"Аты-жөніңіз", yes:"Келемін", couple:"Жұбайыммен келемін", no:"Өкінішке орай, келе алмаймын",
+    send:"Жауап жіберу", sending:"Жіберілуде…", change:"Жауапты өзгерту",
+    needName:"Аты-жөніңізді жазыңыз.", fail:"Жауап жіберілмеді. Интернетті тексеріп, қайта жіберіңіз.",
+    thanksYes:n=>`Рақмет, ${n}! Сізді тойда күтеміз.`, thanksNo:n=>`Рақмет, ${n}! Жауабыңызды алдық.`,
+    demo:"Бұл сынақ нұсқасы: жауап әзірге ешқайда сақталмайды.",
+    months:["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"],
+    days:["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"],
+    wd:["Дс","Сс","Ср","Бс","Жм","Сб","Жс"],
+    short:(d,m,y)=>`${d} ${m} ${y}`, full:(d,m,y,w,t)=>`${y} жылғы ${d} ${m}, ${w}${t && `, сағат ${t}`}`,
+    left:n=>`Тойға ${n} күн қалды`, today:"Той бүгін!"
+  },
+  ru: {
+    title:"Қыз ұзату", greeting:"Дорогие родные, сваты и друзья!",
+    invite:n=>`Приглашаем вас стать почётными гостями на торжестве қыз ұзату, проводах нашей любимой дочери ${n}!`,
+    hosts:"Хозяева тоя", when:"Когда", where:"Где", map:"Открыть на карте",
+    rsvp:"Вы придёте?", name:"Имя и фамилия", yes:"Приду", couple:"Приду с супругом или супругой", no:"К сожалению, не смогу",
+    send:"Отправить ответ", sending:"Отправляем…", change:"Изменить ответ",
+    needName:"Напишите имя и фамилию.", fail:"Ответ не отправлен. Проверьте интернет и попробуйте ещё раз.",
+    thanksYes:n=>`Спасибо, ${n}! Ждём вас на тое.`, thanksNo:n=>`Спасибо, ${n}! Мы получили ваш ответ.`,
+    demo:"Это пробная версия: ответ пока никуда не сохраняется.",
+    months:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
+    days:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],
+    wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
+    short:(d,m,y)=>`${d} ${m} ${y}`, full:(d,m,y,w,t)=>`${d} ${m} ${y}, ${w}${t && `, ${t}`}`,
+    left:n=>`Осталось дней: ${n}`, today:"Той сегодня!"
+  }
+};
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try { return localStorage.getItem(k) } catch { return null } },
+  set(k,v){ try { localStorage.setItem(k,v) } catch {} }
+};
+let lang = store.get("lang") === "ru" ? "ru" : "kk";
+let reply = null, errKey = "";
+try { reply = JSON.parse(store.get("reply")) } catch {}
+const [Y,M,D] = EVENT.start.slice(0,10).split("-").map(Number), time = EVENT.start.slice(11,16);
+
+function render(){
+  const t = T[lang], e = EVENT[lang];
+  document.documentElement.lang = lang;
+  document.title = `${t.title} – ${e.bride}`;
+  document.querySelectorAll("[data-t]").forEach(x => x.textContent = t[x.dataset.t]);
+  document.querySelectorAll("[data-e]").forEach(x => x.textContent = e[x.dataset.e]);
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  const m = t.months[M-1], first = new Date(Date.UTC(Y,M-1,1)), w = new Date(Date.UTC(Y,M-1,D)).getUTCDay();
+  $("heroDate").textContent = t.short(D,m,Y);
+  $("fullDate").textContent = t.full(D,m,Y,t.days[w],time);
+  $("inviteText").textContent = t.invite(e.brideOf);
+  $("map").href = EVENT.mapUrl;
+  // Days are counted by the calendar in Kazakhstan (UTC+5)
+  const n = Math.round((Date.UTC(Y,M-1,D) - Math.floor((Date.now()+5*36e5)/864e5)*864e5)/864e5);
+  $("left").textContent = n > 0 ? t.left(n) : n === 0 ? t.today : "";
+  const cells = t.wd.map(x => ["wd",x]);
+  for (let i=0;i<(first.getUTCDay()+6)%7;i++) cells.push(["",""]);
+  for (let i=1;i<=new Date(Date.UTC(Y,M,0)).getUTCDate();i++) cells.push([i===D?"on":"",i]);
+  $("cal").replaceChildren(...cells.map(([c,x]) => { const s=document.createElement("span"); s.className=c; s.textContent=x; return s }));
+  $("err").textContent = errKey ? t[errKey] : "";
+  $("form").hidden = !!reply; $("thanks").hidden = !reply;
+  if (reply) {
+    $("thanksText").textContent = (reply.answer === "no" ? t.thanksNo : t.thanksYes)(reply.name);
+    $("demo").hidden = !!EVENT.rsvpUrl;
+  }
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set("lang",lang); render() });
+
+$("form").onsubmit = async ev => {
+  ev.preventDefault();
+  const name = $("name").value.trim();
+  errKey = name ? "" : "needName"; render();
+  if (!name) return $("name").focus();
+  // The same phone keeps the same id, so a changed answer replaces the old one
+  let id = store.get("guest");
+  if (!id) { id = Date.now().toString(36) + Math.random().toString(36).slice(2,10); store.set("guest",id) }
+  const data = { id, name, answer: document.querySelector("[name=answer]:checked").value };
+  $("send").disabled = true; $("send").textContent = T[lang].sending;
+  try {
+    if (EVENT.rsvpUrl) {
+      const r = await fetch(EVENT.rsvpUrl, { method:"POST", body:JSON.stringify(data) });
+      if (!(await r.json()).ok) throw 0;
+      store.set("reply", JSON.stringify(data));
+    }
+    reply = data;
+  } catch { errKey = "fail" }
+  $("send").disabled = false; render();
+  if (reply) $("thanks").focus();
+};
+$("change").onclick = () => {
+  $("name").value = reply.name;
+  document.querySelector(`[name=answer][value=${reply.answer}]`).checked = true;
+  reply = null; render(); $("name").focus();
+};
+render();
+</script>
+</body>
+</html>
