@@ -19,6 +19,7 @@ const EVENT = {
   start: "2027-03-17",                  // add the time like this: "2027-03-17T18:00"
   mapUrl: "https://2gis.kz/almaty/geo/70000001099177536",            // link to the venue in 2GIS
   rsvpUrl: "https://script.google.com/macros/s/AKfycbwheOZbYCKjQy_iWpuoXUMpsC2-B9nJv4J-t-R7e70Wal023d2MrgcNdqh6tqQx9F3F/exec", // Google Apps Script link (see rsvp-script.gs)
+  song: "music/song.mp3",               // background song; "" for no music
   kk: {
     bride: "Алтынай",
     brideOf: "Алтынайдың",              // the name with the -ның/-дың/-тың ending
@@ -82,10 +83,10 @@ button,input{font:inherit;color:inherit}
 /* blossoms: petals start folded as a bud and fan out */
 .branch{pointer-events:none}.fl{cursor:pointer;pointer-events:auto}
 .pt{transform:rotate(calc(var(--n)*8deg)) scale(.5,.62);transition:transform .9s var(--spring);transition-delay:calc(var(--d)*60ms)}
-.open>.pt,.opt input:checked+span .pt{transform:rotate(calc(var(--n)*72deg))}
+.open>.pt,.opt input:checked+span .pt,.dots [aria-current=true] .pt,.tune[aria-pressed=true] .pt{transform:rotate(calc(var(--n)*72deg))}
 .mini .pt{transform:translateY(22px) rotate(calc(var(--n)*9deg)) scale(.85,.95)}
 .st{transform:scale(0);transition:transform .5s .35s var(--spring)}
-.open>.st,.opt input:checked+span .st{transform:scale(1)}
+.open>.st,.opt input:checked+span .st,.dots [aria-current=true] .st{transform:scale(1)}
 .leaf{fill:var(--leaf)}
 
 /* floral corners; they grow out of the corner when first seen */
@@ -97,17 +98,39 @@ button,input{font:inherit;color:inherit}
 
 .album{background:url(art/paper.webp) 0 0/900px,var(--blush);padding-inline:0}
 .album h2{padding:0 24px}
-.track{position:relative;display:flex;align-items:center;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 50vw 22px;cursor:grab;outline-offset:-4px}
+.track{position:relative;display:flex;align-items:center;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:26px 50vw 44px;cursor:grab;outline-offset:-4px}
 .track::-webkit-scrollbar{display:none}
 .track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
-.track figure{flex:none;scroll-snap-align:center;width:min(76vw,400px);aspect-ratio:4/5;padding:9px;background:#FFF6F2;border-radius:200px 200px 16px 16px;transform:scale(calc(1 - var(--o,0)*.12)) rotate(calc(var(--s,0)*2.5deg))}
+/* --s runs from -1 (left of centre) to 1 (right); --o is its distance from the centre */
+.track figure{position:relative;flex:none;scroll-snap-align:center;width:min(74vw,400px);aspect-ratio:4/5;padding:9px;background:#FFF6F2;border-radius:200px 200px 16px 16px;
+  transform:perspective(1000px) translateX(calc(var(--s,0)*-15%)) rotateY(calc(var(--s,0)*-34deg + var(--ry,0deg))) rotateX(var(--rx,0deg)) scale(calc(1 - var(--o,0)*.14))}
+.track figure.tall{width:min(66vw,350px);aspect-ratio:3/5}
 .track figure.wide{width:min(86vw,620px);aspect-ratio:4/3;border-radius:16px}
-.track img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none}
-.track figure.wide img{border-radius:9px}
-.nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:14px;font-variant-numeric:lining-nums tabular-nums}
-.nav button{width:52px;height:52px;border:0;border-radius:50%;background:var(--wine);color:#fff;cursor:pointer;display:grid;place-items:center}
-.nav button:hover{background:#611B31}
-.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.track figure.now{cursor:zoom-in}
+.ph{display:block;width:100%;height:100%;overflow:hidden;border-radius:inherit}
+.track figure.wide .ph{border-radius:9px}
+.track img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:translateX(calc(var(--s,0)*-7%)) scale(calc(1 + var(--o,0)*.16))}
+.sprig{position:absolute;bottom:-26px;width:128px;height:104px;overflow:visible;pointer-events:none}
+.track figure:nth-child(odd) .sprig{right:-14px}.track figure:nth-child(even) .sprig{left:-14px;transform:scaleX(-1)}
+.dots{display:flex;flex:0 1 288px;min-width:0}
+.dots button{flex:1;min-width:0;height:48px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots svg{width:100%;max-width:34px;aspect-ratio:1;overflow:visible;transition:transform .5s var(--spring)}
+.dots button:hover svg{transform:scale(1.15)}.dots [aria-current=true] svg{transform:scale(1.25)}
+
+.big{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:url(art/paper.webp) 0 0/900px,var(--blush);overflow:hidden;touch-action:pan-y pinch-zoom}
+.big[open]{display:grid;place-items:center}
+.big img{max-width:calc(100vw - 28px);max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);width:auto;height:auto;margin-bottom:64px;border:9px solid #FFF6F2;border-radius:16px;user-select:none}
+.big .nav{position:absolute;bottom:22px;left:0;right:0;margin:0}
+
+.tune{position:fixed;z-index:15;left:14px;bottom:14px;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:#FFF6F2;cursor:pointer}
+.tune svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tune .spin{transform-origin:50% 50%}
+.tune[aria-pressed=true] .spin{animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.nav{display:flex;justify-content:center;align-items:center;gap:4px;padding:0 8px;margin-top:0;font-variant-numeric:lining-nums tabular-nums}
+.nav .rd{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:var(--wine);color:#fff;cursor:pointer;display:grid;place-items:center}
+.nav .rd:hover{background:#611B31}
+.nav .rd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .nav span{min-width:52px;color:#642338}
 
 .band{position:relative;z-index:1;height:72px;margin-block:-10px;overflow:hidden;pointer-events:none}
@@ -169,7 +192,7 @@ form .btn{width:100%}
 [hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (min-width:800px){h2{font-size:58px}.date{font-size:40px}.hero .date{font-size:36px}section{padding-block:100px}.where{padding-bottom:0}.framed{padding-block:170px}.corner.a{left:max(28px,50vw - 560px);top:32px}.corner.b{right:max(28px,50vw - 560px);bottom:32px}}
-@media (prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -218,8 +241,18 @@ form .btn{width:100%}
 
 <section class="album">
   <h2 id="albumTitle"></h2>
-  <div class="track" id="track" tabindex="0" role="region" aria-labelledby="albumTitle"><figure><img src="photos/4.webp" width="880" height="1100" decoding="async" alt="" draggable="false"></figure><figure class="wide"><img src="photos/1.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure class="wide"><img src="photos/2.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure><img src="photos/3.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure class="wide"><img src="photos/5.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure><img src="photos/6.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure><img src="photos/7.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure><img src="photos/8.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></figure><figure><img src="photos/9.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></figure></div>
-  <div class="nav"><button type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button><span id="count"></span><button type="button" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div>
+  <div class="track" id="track" tabindex="0" role="region" aria-labelledby="albumTitle">
+    <figure><span class="ph"><img src="photos/b1.webp" width="880" height="1100" decoding="async" alt="" draggable="false"></span></figure>
+    <figure class="wide"><span class="ph"><img src="photos/b2.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
+    <figure class="wide"><span class="ph"><img src="photos/b3.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
+    <figure class="tall"><span class="ph"><img src="photos/b4.webp" width="720" height="1200" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
+    <figure><span class="ph"><img src="photos/b5.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
+    <figure><span class="ph"><img src="photos/b6.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
+    <figure><span class="ph"><img src="photos/b7.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
+    <figure><span class="ph"><img src="photos/b8.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
+    <figure><span class="ph"><img src="photos/b9.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
+  </div>
+  <div class="nav"><button type="button" class="rd" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button><div class="dots" id="dots"></div><button type="button" class="rd" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div>
 </section>
 
 <section class="when"><div class="in">
@@ -263,6 +296,8 @@ form .btn{width:100%}
 
 <div class="band" aria-hidden="true"><i></i></div>
 </main>
+<button type="button" class="tune" id="tune" aria-pressed="false" hidden></button>
+<dialog class="big" id="big"><img id="bigImg" alt="" draggable="false"><div class="nav" style="gap:18px"><button type="button" class="rd" id="bigPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button><button type="button" class="rd" id="bigClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button><button type="button" class="rd" id="bigNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div></dialog>
 
 <script>
 const T = {
@@ -279,7 +314,7 @@ const T = {
     days:["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"],
     wd:["Дс","Сс","Ср","Бс","Жм","Сб","Жс"],
     short:(d,m,y)=>`${d}\u00a0${m} ${y}`, full:(d,m,y,w,t)=>`${y} жылғы ${d}\u00a0${m}, ${w}${t && `, сағат ${t}`}`,
-    left:n=>`Тойға ${n} күн қалды`, today:"Той бүгін!", open:"Шымылдықты ашу", hint:"Гүлдерді түртіп көріңіз", album:n=>`Аяулы қызымыз ${n}`, photo:"Сурет", prev:"Алдыңғы сурет", next:"Келесі сурет", timeLater:"Басталу уақыты кейінірек хабарланады"
+    left:n=>`Тойға ${n} күн қалды`, today:"Той бүгін!", open:"Шымылдықты ашу", hint:"Гүлдерді түртіп көріңіз", album:n=>`Аяулы қызымыз ${n}`, photo:"Сурет", prev:"Алдыңғы сурет", next:"Келесі сурет", close:"Жабу", music:"Әуен", timeLater:"Басталу уақыты кейінірек хабарланады"
   },
   ru: {
     title:"Қыз ұзату", greeting:"Дорогие родные, сваты и друзья!",
@@ -294,7 +329,7 @@ const T = {
     days:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],
     wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
     short:(d,m,y)=>`${d}\u00a0${m} ${y}`, full:(d,m,y,w,t)=>`${d}\u00a0${m} ${y}, ${w}${t && `, ${t}`}`,
-    left:n=>`Осталось дней: ${n}`, today:"Той сегодня!", open:"Открыть занавес", hint:"Коснитесь цветов", album:n=>`Наша любимая ${n}`, photo:"Фото", prev:"Предыдущее фото", next:"Следующее фото", timeLater:"Время начала сообщим позже"
+    left:n=>`Осталось дней: ${n}`, today:"Той сегодня!", open:"Открыть занавес", hint:"Коснитесь цветов", album:n=>`Наша любимая ${n}`, photo:"Фото", prev:"Предыдущее фото", next:"Следующее фото", close:"Закрыть", music:"Музыка", timeLater:"Время начала сообщим позже"
   }
 };
 const $ = id => document.getElementById(id);
@@ -320,7 +355,8 @@ function render(){
   $("timeLater").hidden = !!time;
   $("inviteText").textContent = t.invite(e.brideOf);
   $("albumTitle").textContent = t.album(e.bride);
-  $("prev").ariaLabel = t.prev; $("next").ariaLabel = t.next;
+  for (const [id,k] of [["prev","prev"],["next","next"],["bigPrev","prev"],["bigNext","next"],["bigClose","close"],["tune","music"]]) $(id).setAttribute("aria-label", t[k]);
+  [...$("dots").children].forEach((b,i) => b.setAttribute("aria-label", `${t.photo} ${i+1}`));
   document.querySelectorAll(".track img").forEach((m,i) => m.alt = `${t.photo} ${i+1}`);
   $("map").href = EVENT.mapUrl;
   // Days are counted by the calendar in Kazakhstan (UTC+5)
@@ -491,33 +527,93 @@ if (!calm) addEventListener("scroll", () => {
   bands.forEach((b,i) => b.style.transform = `translateX(${(i%2?-1:1)*(y*.12%276)}px)`);
 }, {passive:true});
 
-// Photo album: swipe, drag, arrow keys or buttons
-const track = $("track"), figs = [...track.children]; let now = 0, drag = null;
+// Photo album: swipe, drag, arrow keys, buttons or the row of buds. The photo in front blooms and leans towards the mouse.
+const track = $("track"), figs = [...track.children]; let now = -1, drag = null;
+figs.forEach(f => f.insertAdjacentHTML("beforeend", `<svg class="sprig" viewBox="0 0 128 104" aria-hidden="true">${blossom(44,66,.62,-25)}${blossom(88,50,.86,15)}</svg>`));
+$("dots").innerHTML = figs.map(() => `<button type="button"><svg class="mini" viewBox="0 0 100 100" aria-hidden="true">${blossom(50,52,1)}</svg></button>`).join("");
+const dots = [...$("dots").children];
+dots.forEach((b,i) => b.onclick = () => go(i));
 const centre = f => f.offsetLeft+f.offsetWidth/2-track.clientWidth/2;
 function look(){
-  const mid = track.scrollLeft+track.clientWidth/2; let best = 1e9;
+  const mid = track.scrollLeft+track.clientWidth/2; let best = 1e9, i0 = 0;
   figs.forEach((f,i) => {
     const d = f.offsetLeft+f.offsetWidth/2-mid, o = Math.max(-1, Math.min(1, d/f.offsetWidth));
     if (!calm) { f.style.setProperty("--o", Math.abs(o).toFixed(3)); f.style.setProperty("--s", o.toFixed(3)) }
-    if (Math.abs(d) < best) { best = Math.abs(d); now = i }
+    f.style.zIndex = 10-Math.round(Math.abs(o)*9);
+    if (Math.abs(d) < best) { best = Math.abs(d); i0 = i }
   });
-  $("count").textContent = `${now+1} / ${figs.length}`;
+  if (i0 === now) return;
+  now = i0;
+  figs.forEach((f,i) => { f.classList.toggle("now", i === now); f.querySelectorAll(".fl").forEach(x => x.classList.toggle("open", i === now)); if (i !== now) level(f) });
+  dots.forEach((b,i) => b.setAttribute("aria-current", i === now));
 }
-const go = i => track.scrollTo({left:centre(figs[(i+figs.length)%figs.length]), behavior:calm?"auto":"smooth"});
+const level = f => { f.style.setProperty("--rx","0deg"); f.style.setProperty("--ry","0deg") };
+const go = (i, how) => track.scrollTo({left:centre(figs[(i+figs.length)%figs.length]), behavior:how || (calm?"auto":"smooth")});
 track.addEventListener("scroll", look, {passive:true});
 $("prev").onclick = () => go(now-1); $("next").onclick = () => go(now+1);
-track.onkeydown = e => { const d = {ArrowLeft:-1,ArrowRight:1}[e.key]; if (d) { e.preventDefault(); go(now+d) } };
-track.onpointerdown = e => { if (e.pointerType === "mouse" && e.button === 0) { drag = {x:e.clientX, l:track.scrollLeft, i:now}; track.setPointerCapture(e.pointerId); track.classList.add("drag") } };
-track.onpointermove = e => { if (drag) track.scrollLeft = drag.l-(e.clientX-drag.x) };
+track.onkeydown = e => {
+  const d = {ArrowLeft:-1,ArrowRight:1}[e.key];
+  if (d) { e.preventDefault(); go(now+d) } else if (e.key === "Enter") enlarge(now);
+};
+track.onpointerdown = e => { if (e.pointerType === "mouse" && e.button === 0) { drag = {x:e.clientX, l:track.scrollLeft, i:now, far:false}; track.setPointerCapture(e.pointerId) } };
+track.onpointermove = e => {
+  if (drag) {
+    if (Math.abs(e.clientX-drag.x) > 5 && !drag.far) { drag.far = true; track.classList.add("drag") }
+    if (drag.far) track.scrollLeft = drag.l-(e.clientX-drag.x);
+  } else if (e.pointerType === "mouse" && !calm) {
+    const f = figs[now], b = track.getBoundingClientRect(), w = f.offsetWidth, h = f.offsetHeight;
+    const x = (e.clientX-b.left-b.width/2)/w, y = (e.clientY-b.top-f.offsetTop-h/2)/h;
+    if (Math.abs(x) > .5 || Math.abs(y) > .5) return level(f);
+    f.style.setProperty("--ry", `${(x*14).toFixed(1)}deg`); f.style.setProperty("--rx", `${(-y*10).toFixed(1)}deg`);
+  }
+};
+track.onpointerleave = () => level(figs[now]);
+let dragged = false;
 track.onpointerup = track.onpointercancel = e => {
   if (!drag) return;
-  const d = e.clientX-drag.x, i = drag.i; drag = null;
+  const d = e.clientX-drag.x, i = drag.i; dragged = drag.far; drag = null;
+  if (!dragged) return;
   go(Math.abs(d) > 40 && now === i ? Math.max(0, Math.min(figs.length-1, i-Math.sign(d))) : now);
   const done = () => { clearTimeout(t); track.removeEventListener("scrollend", done); if (!drag) track.classList.remove("drag") }, t = setTimeout(done, calm ? 0 : 1600);
   track.addEventListener("scrollend", done);
 };
-const recentre = () => { track.scrollLeft = centre(figs[now]); look() };
+// A tap on a side photo brings it forward; a tap on the front photo opens it large
+track.onclick = e => {
+  if (dragged) return dragged = false;
+  const i = figs.indexOf(document.elementFromPoint(e.clientX, e.clientY)?.closest("figure"));
+  if (i === now) enlarge(i); else if (i >= 0) go(i);
+};
+const recentre = () => { const i = Math.max(now,0); go(i,"instant"); look() };
 recentre(); addEventListener("resize", recentre);
+
+const big = $("big"); let shown = 0, from = null;
+function enlarge(i, side=0){
+  shown = (i+figs.length)%figs.length;
+  const src = figs[shown].querySelector("img"), im = $("bigImg");
+  im.src = src.src; im.alt = src.alt;
+  im.setAttribute("width", src.getAttribute("width")); im.setAttribute("height", src.getAttribute("height"));
+  if (!big.open) big.showModal();
+  if (!calm) im.animate(side ? [{transform:`translateX(${side*60}px) rotate(${side*4}deg)`,opacity:0},{transform:"none",opacity:1}] : [{transform:"scale(.7)",opacity:0},{transform:"none",opacity:1}], {duration:420,easing:"cubic-bezier(.2,.9,.3,1)"});
+}
+$("bigPrev").onclick = () => enlarge(shown-1,-1); $("bigNext").onclick = () => enlarge(shown+1,1); $("bigClose").onclick = () => big.close();
+big.onkeydown = e => { const d = {ArrowLeft:-1,ArrowRight:1}[e.key]; if (d) enlarge(shown+d,d) };
+big.onpointerdown = e => { from = e.isPrimary ? e.clientX : null };
+big.onpointerup = e => { const d = from === null ? 0 : e.clientX-from; from = null; if (Math.abs(d) > 45) enlarge(shown-Math.sign(d),-Math.sign(d)) };
+big.onclick = e => { if (e.target === big) big.close() };
+big.onclose = () => go(shown,"instant");
+
+// Background song. Browsers allow sound only after a tap, so it starts when the guest opens the curtain
+// (or first taps the page, if there is no curtain). The flower in the corner turns it off and on.
+const tune = $("tune"), song = new Audio(); let resume = false;
+tune.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="spin">${blossom(50,50,.98,0,false,"day")}</g><path d="M42 64V38L62 33V59" fill="none" stroke="#7A2740" stroke-width="4.5" stroke-linejoin="round"/><ellipse cx="37" cy="64" rx="6.5" ry="5" fill="#7A2740"/><ellipse cx="57" cy="59" rx="6.5" ry="5" fill="#7A2740"/></svg>`;
+const play = () => { if (EVENT.song) song.play().catch(() => {}) };
+if (EVENT.song) { song.loop = true; song.preload = "auto"; song.volume = .6; song.src = EVENT.song; tune.hidden = false }
+song.onplay = song.onpause = () => tune.setAttribute("aria-pressed", !song.paused);
+song.onerror = () => tune.hidden = true;
+tune.onclick = () => song.paused ? play() : song.pause();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { resume = !song.paused; song.pause() } else if (resume) play();
+});
 
 // Opening: the curtain parts, then the branches bloom
 async function reveal(){
@@ -528,11 +624,11 @@ async function reveal(){
   for (let i=0;i<l.length;i++) { if (calm || i%4 !== 3) { l[i].classList.add("open"); r[i].classList.add("open") } await wait(130) }
 }
 $("main").inert = true;
-$("seal").onclick = reveal;
+$("seal").onclick = () => { play(); reveal() };
 document.querySelectorAll(".framed,#field").forEach(e => seen.observe(e));
 
 render();
-if (reply) { reveal(); $("curtain").hidden = true; $("bouquet").querySelectorAll(".tu,.fl").forEach(p => p.classList.add("open")) }
+if (reply) { reveal(); $("curtain").hidden = true; document.addEventListener("click", e => { if (!e.target.closest("#tune")) play() }, {once:true}); $("bouquet").querySelectorAll(".tu,.fl").forEach(p => p.classList.add("open")) }
 </script>
 </body>
 </html>
