@@ -102,15 +102,21 @@ button,input{font:inherit;color:inherit}
 .track::-webkit-scrollbar{display:none}
 .track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
 /* --s runs from -1 (left of centre) to 1 (right); --o is its distance from the centre */
-.track figure{position:relative;flex:none;scroll-snap-align:center;width:min(74vw,400px);aspect-ratio:4/5;padding:9px;background:#FFF6F2;border-radius:200px 200px 16px 16px;
-  transform:perspective(1000px) translateX(calc(var(--s,0)*-15%)) rotateY(calc(var(--s,0)*-34deg + var(--ry,0deg))) rotateX(var(--rx,0deg)) scale(calc(1 - var(--o,0)*.14))}
+/* The figure itself never moves, because browsers snap to its transformed box; only the card inside does */
+@property --rx{syntax:"<angle>";inherits:true;initial-value:0deg}
+@property --ry{syntax:"<angle>";inherits:true;initial-value:0deg}
+.track figure{position:relative;flex:none;scroll-snap-align:center;width:min(74vw,400px);aspect-ratio:4/5}
+.card{position:relative;display:block;width:100%;height:100%;padding:9px;background:#FFF6F2;border-radius:200px 200px 16px 16px;transition:--rx .35s ease-out,--ry .35s ease-out;
+  transform:perspective(1000px) translateX(calc(var(--s,0)*-15%)) rotateY(calc(var(--s,0)*-34deg + var(--ry))) rotateX(var(--rx)) scale(calc(1 - var(--o,0)*.14))}
 .track figure.tall{width:min(66vw,350px);aspect-ratio:3/5}
-.track figure.wide{width:min(86vw,620px);aspect-ratio:4/3;border-radius:16px}
+.track figure.wide{width:min(86vw,620px);aspect-ratio:4/3}
+.wide .card{border-radius:16px}
 .track figure.now{cursor:zoom-in}
-.ph{display:block;width:100%;height:100%;overflow:hidden;border-radius:inherit}
-.track figure.wide .ph{border-radius:9px}
+.ph{display:block;width:100%;height:100%;overflow:hidden;border-radius:inherit;isolation:isolate}
+.wide .ph{border-radius:9px}
 .track img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:translateX(calc(var(--s,0)*-7%)) scale(calc(1 + var(--o,0)*.16))}
-.sprig{position:absolute;bottom:-26px;width:128px;height:104px;overflow:visible;pointer-events:none}
+.sprig{position:absolute;bottom:-26px;width:128px;height:104px;overflow:visible;opacity:0;transition:opacity .35s}
+.now .sprig{opacity:1}.sprig .fl{pointer-events:none}
 .track figure:nth-child(odd) .sprig{right:-14px}.track figure:nth-child(even) .sprig{left:-14px;transform:scaleX(-1)}
 .dots{display:flex;flex:0 1 288px;min-width:0}
 .dots button{flex:1;min-width:0;height:48px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
@@ -242,15 +248,15 @@ form .btn{width:100%}
 <section class="album">
   <h2 id="albumTitle"></h2>
   <div class="track" id="track" tabindex="0" role="region" aria-labelledby="albumTitle">
-    <figure><span class="ph"><img src="photos/b1.webp" width="880" height="1100" decoding="async" alt="" draggable="false"></span></figure>
-    <figure class="wide"><span class="ph"><img src="photos/b2.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
-    <figure class="wide"><span class="ph"><img src="photos/b3.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
-    <figure class="tall"><span class="ph"><img src="photos/b4.webp" width="720" height="1200" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
-    <figure><span class="ph"><img src="photos/b5.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
-    <figure><span class="ph"><img src="photos/b6.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
-    <figure><span class="ph"><img src="photos/b7.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
-    <figure><span class="ph"><img src="photos/b8.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
-    <figure><span class="ph"><img src="photos/b9.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></figure>
+    <figure><span class="card"><span class="ph"><img src="photos/b1.webp" width="880" height="1100" decoding="async" alt="" draggable="false"></span></span></figure>
+    <figure class="wide"><span class="card"><span class="ph"><img src="photos/b2.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" draggable="false"></span></span></figure>
+    <figure class="wide"><span class="card"><span class="ph"><img src="photos/b3.webp" width="1200" height="900" loading="lazy" decoding="async" alt="" draggable="false"></span></span></figure>
+    <figure class="tall"><span class="card"><span class="ph"><img src="photos/b4.webp" width="720" height="1200" loading="lazy" decoding="async" alt="" draggable="false"></span></span></figure>
+    <figure><span class="card"><span class="ph"><img src="photos/b5.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></span></figure>
+    <figure><span class="card"><span class="ph"><img src="photos/b6.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></span></figure>
+    <figure><span class="card"><span class="ph"><img src="photos/b7.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></span></figure>
+    <figure><span class="card"><span class="ph"><img src="photos/b8.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></span></figure>
+    <figure><span class="card"><span class="ph"><img src="photos/b9.webp" width="880" height="1100" loading="lazy" decoding="async" alt="" draggable="false"></span></span></figure>
   </div>
   <div class="nav"><button type="button" class="rd" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button><div class="dots" id="dots"></div><button type="button" class="rd" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div>
 </section>
@@ -529,7 +535,7 @@ if (!calm) addEventListener("scroll", () => {
 
 // Photo album: swipe, drag, arrow keys, buttons or the row of buds. The photo in front blooms and leans towards the mouse.
 const track = $("track"), figs = [...track.children]; let now = -1, drag = null;
-figs.forEach(f => f.insertAdjacentHTML("beforeend", `<svg class="sprig" viewBox="0 0 128 104" aria-hidden="true">${blossom(44,66,.62,-25)}${blossom(88,50,.86,15)}</svg>`));
+figs.forEach(f => f.firstChild.insertAdjacentHTML("beforeend", `<svg class="sprig" viewBox="0 0 128 104" aria-hidden="true">${blossom(44,66,.62,-25)}${blossom(88,50,.86,15)}</svg>`));
 $("dots").innerHTML = figs.map(() => `<button type="button"><svg class="mini" viewBox="0 0 100 100" aria-hidden="true">${blossom(50,52,1)}</svg></button>`).join("");
 const dots = [...$("dots").children];
 dots.forEach((b,i) => b.onclick = () => go(i));
@@ -547,7 +553,7 @@ function look(){
   figs.forEach((f,i) => { f.classList.toggle("now", i === now); f.querySelectorAll(".fl").forEach(x => x.classList.toggle("open", i === now)); if (i !== now) level(f) });
   dots.forEach((b,i) => b.setAttribute("aria-current", i === now));
 }
-const level = f => { f.style.setProperty("--rx","0deg"); f.style.setProperty("--ry","0deg") };
+const level = f => { f = f.firstChild; f.style.setProperty("--rx","0deg"); f.style.setProperty("--ry","0deg") };
 const go = (i, how) => track.scrollTo({left:centre(figs[(i+figs.length)%figs.length]), behavior:how || (calm?"auto":"smooth")});
 track.addEventListener("scroll", look, {passive:true});
 $("prev").onclick = () => go(now-1); $("next").onclick = () => go(now+1);
@@ -564,7 +570,7 @@ track.onpointermove = e => {
     const f = figs[now], b = track.getBoundingClientRect(), w = f.offsetWidth, h = f.offsetHeight;
     const x = (e.clientX-b.left-b.width/2)/w, y = (e.clientY-b.top-f.offsetTop-h/2)/h;
     if (Math.abs(x) > .5 || Math.abs(y) > .5) return level(f);
-    f.style.setProperty("--ry", `${(x*14).toFixed(1)}deg`); f.style.setProperty("--rx", `${(-y*10).toFixed(1)}deg`);
+    f.firstChild.style.setProperty("--ry", `${(x*14).toFixed(1)}deg`); f.firstChild.style.setProperty("--rx", `${(-y*10).toFixed(1)}deg`);
   }
 };
 track.onpointerleave = () => level(figs[now]);
