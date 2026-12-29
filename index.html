@@ -33,6 +33,13 @@ const EVENT = {
     hosts: "Марат и Гулайша",
     venue: "Sadea",
     address: "Алматы, ул. Гагарина, 220а"
+  },
+  en: {
+    bride: "Altynai",
+    brideOf: "Altynai",
+    hosts: "Marat and Gulaisha",
+    venue: "Sadea",
+    address: "220a Gagarin Street, Almaty"
   }
 };
 </script>
@@ -204,9 +211,10 @@ form .btn{width:100%}
 <body>
 
 
-<nav class="lang" aria-label="Тіл / Язык">
+<nav class="lang" aria-label="Тіл / Язык / Language">
   <button type="button" data-lang="kk">Қаз</button>
   <button type="button" data-lang="ru">Рус</button>
+  <button type="button" data-lang="en">Eng</button>
 </nav>
 
 <div class="curtain" id="curtain" hidden>
@@ -336,6 +344,21 @@ const T = {
     wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
     short:(d,m,y)=>`${d}\u00a0${m} ${y}`, full:(d,m,y,w,t)=>`${d}\u00a0${m} ${y}, ${w}${t && `, ${t}`}`,
     left:n=>`Осталось дней: ${n}`, today:"Той сегодня!", open:"Открыть занавес", hint:"Коснитесь цветов", album:n=>`Наша любимая ${n}`, photo:"Фото", prev:"Предыдущее фото", next:"Следующее фото", close:"Закрыть", music:"Музыка", timeLater:"Время начала сообщим позже"
+  },
+  en: {
+    title:"Qyz Uzatu", greeting:"Dear family and friends!",
+    invite:n=>`Please join us as our guests of honour at the qyz uzatu of our beloved daughter ${n}, the celebration where we see her off to married life!`,
+    hosts:"Your hosts", when:"When", where:"Where", map:"Open the map",
+    rsvp:"Will you join us?", name:"Your full name", yes:"I’ll be there", couple:"I’ll come with my spouse", no:"Sorry, I can’t make it",
+    send:"Send reply", sending:"Sending…", change:"Change my reply",
+    needName:"Please enter your name.", fail:"Your reply wasn’t sent. Check your internet connection and try again.",
+    thanksYes:n=>`Thank you, ${n}! We look forward to seeing you.`, thanksNo:n=>`Thank you, ${n}! We’ve received your reply.`,
+    demo:"This is a test version: replies aren’t saved yet.",
+    months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+    days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    wd:["Mo","Tu","We","Th","Fr","Sa","Su"],
+    short:(d,m,y)=>`${d}\u00a0${m} ${y}`, full:(d,m,y,w,t)=>`${w}, ${d}\u00a0${m} ${y}${t && `, ${t}`}`,
+    left:n=>n === 1 ? "1 day to go" : `${n} days to go`, today:"It’s today!", open:"Open the curtain", hint:"Touch the flowers", album:n=>`Our beloved ${n}`, photo:"Photo", prev:"Previous photo", next:"Next photo", close:"Close", music:"Music", timeLater:"The start time will be announced later"
   }
 };
 const $ = id => document.getElementById(id);
@@ -343,7 +366,8 @@ const store = {
   get(k){ try { return localStorage.getItem(k) } catch { return null } },
   set(k,v){ try { localStorage.setItem(k,v) } catch {} }
 };
-let lang = store.get("lang") === "ru" ? "ru" : "kk";
+let lang = store.get("lang");
+if (!Object.hasOwn(T, lang)) lang = "kk";
 let reply = null, errKey = "";
 try { reply = JSON.parse(store.get("reply")) } catch {}
 const [Y,M,D] = EVENT.start.slice(0,10).split("-").map(Number), time = EVENT.start.slice(11,16);
